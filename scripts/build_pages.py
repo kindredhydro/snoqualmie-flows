@@ -1,0 +1,130 @@
+"""Generate the static HTML pages: site/index.html and one site/gauges/<slug>.html per gauge.
+
+Pages are thin shells; each loads its numbers from site/data/*.json (written by
+update.py), so this only needs re-running when gauges.json changes.
+"""
+import html
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CHART_JS = "../assets/chart.umd.js"  # vendored Chart.js 4.4.4 (MIT), so no CDN dependency
+
+
+def head(title, prefix):
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)}</title>
+<link rel="stylesheet" href="{prefix}assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M1 10c2-2 4 2 7 0s5-2 7 0v5H1z' fill='%23257de0'/></svg>">
+</head>
+<body>
+"""
+
+
+def nav(cfg, prefix, current=None):
+    groups = {}
+    for g in cfg["gauges"]:
+        groups.setdefault(g["group"], []).append(g)
+    items = []
+    for grp, gs in groups.items():
+        links = "".join(
+            f'<a href="{prefix}gauges/{g["slug"]}.html"{" aria-current=page" if g["slug"] == current else ""}>{html.escape(g["short"])}</a>'
+            for g in gs)
+        items.append(f'<div class="nav-group"><span>{html.escape(grp)}</span>{links}</div>')
+    return f"""<header class="site-header">
+  <a class="brand" href="{prefix}index.html">{html.escape(cfg["basin"])} flows</a>
+  <details class="gauge-menu"><summary>All gauges</summary><nav>{''.join(items)}</nav></details>
+</header>
+"""
+
+
+FOOT = """<footer class="site-footer">
+  Daily mean discharge from the <a href="https://waterdata.usgs.gov/">USGS Water Data</a> APIs and
+  <a href="https://green2.kingcounty.gov/hydrology/">King County Hydrologic Information Center</a>.
+  Historical monthly means from the Snoqualmie basin flow workbook. Recent values are provisional
+  and may be revised by the agencies.
+  <span id="generated"></span>
+</footer>
+"""
+
+
+def index_page(cfg):
+    return head(f"{cfg['basin']} flows", "") + nav(cfg, "") + """<main>
+  <h1>Snoqualmie River basin stream gauges</h1>
+  <p class="lede">Latest daily mean flow at each gauge, compared with the long-term median for this month.
+  Updated every morning from USGS and King County.</p>
+  <div id="cards" class="cards" aria-live="polite"><p>Loading…</p></div>
+</main>
+""" + FOOT + """<script src="assets/home.js"></script>
+</body></html>
+"""
+
+
+def gauge_page(cfg, g):
+    sub = f"{g['owner']} gauge {g['site_id']}"
+    return head(f"{g['short']} | {cfg['basin']} flows", "../") + nav(cfg, "../", g["slug"]) + f"""<main id="gauge" data-slug="{g['slug']}">
+  <p class="crumb"><a href="../index.html">All gauges</a> / {html.escape(g['group'])}</p>
+  <h1>{html.escape(g['name'])}</h1>
+  <p class="lede">{html.escape(sub)} <span id="source-link"></span></p>
+  <p id="note" class="note" hidden></p>
+  <p id="error" class="note warn" hidden></p>
+
+  <section class="tiles" id="tiles"></section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Daily mean flow</h2>
+      <div class="controls" role="group" aria-label="Time range">
+        <button data-range="90">90 days</button><button data-range="365" aria-pressed="true">1 year</button><button data-range="1095">3 years</button><button data-range="all">All daily</button>
+        <label class="toggle"><input type="checkbox" id="logscale"> Log scale</label>
+      </div>
+    </div>
+    <div class="chart-box"><canvas id="daily-chart" aria-label="Daily mean flow chart"></canvas></div>
+    <p class="hint" id="daily-hint"></p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Monthly mean flow by month</h2>
+      <div class="controls"><label>Compare year <select id="year-pick"></select></label></div></div>
+    <div class="chart-box"><canvas id="monthly-chart" aria-label="Monthly mean flow by month chart"></canvas></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Annual mean flow</h2></div>
+    <div class="chart-box short"><canvas id="annual-chart" aria-label="Annual mean flow chart"></canvas></div>
+    <p class="hint">Calendar years with all 12 months of data.</p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Monthly statistics</h2></div>
+    <div class="table-wrap"><table id="stats-table"></table></div>
+  </section>
+
+  <details class="panel">
+    <summary><h2>Monthly mean flow table (cfs)</h2></summary>
+    <p class="hint">Values from the workbook, replaced by agency daily data where a full month is available. <a id="csv-link" download>Download daily values (CSV)</a></p>
+    <div class="table-wrap"><table id="monthly-table"></table></div>
+  </details>
+</main>
+""" + FOOT + f"""<script src="{CHART_JS}"></script>
+<script src="../assets/gauge.js"></script>
+</body></html>
+"""
+
+
+def main():
+    cfg = json.loads((ROOT / "gauges.json").read_text())
+    site = ROOT / "site"
+    (site / "gauges").mkdir(parents=True, exist_ok=True)
+    (site / "index.html").write_text(index_page(cfg))
+    for g in cfg["gauges"]:
+        (site / "gauges" / f"{g['slug']}.html").write_text(gauge_page(cfg, g))
+    print(f"wrote index + {len(cfg['gauges'])} gauge pages")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,110 @@
+{
+ "cherry-creek": {
+  "error": null,
+  "last_date": "2026-11-26",
+  "rows_fetched": 4075,
+  "updated": "2026-11-27T17:26-08:00"
+ },
+ "clough-creek": {
+  "error": null,
+  "last_date": "2026-11-26",
+  "rows_fetched": 3793,
+  "updated": "2026-11-27T17:26-08:00"
+ },
+ "gardiner-creek": {
+  "error": null,
+  "last_date": "2025-12-08",
+  "rows_fetched": 3638,
+  "updated": "2026-11-27T17:26-08:00"
+ },
+ "griffin-creek": {
+  "error": null,
+  "last_date": "2026-11-26",
+  "rows_fetched": 4075,
+  "updated": "2026-11-27T17:26-08:00"
+ },
+ "harris-creek": {
+  "error": null,
+  "last_date": "2026-11-26",
+  "rows_fetched": 4062,
+  "updated": "2026-11-27T17:26-08:00"
+ },
+ "middle-fork-snoqualmie": {
+  "error": null,
+  "last_date": "2026-11-26",
+  "rows_fetched": 4075,
+  "updated": "2026-11-27T17:26-08:00"
+ },
+ "north-fork-snoqualmie": {
+  "error": null,
+  "last_date": "2026-11-26",
+  "rows_fetched": 4075,
+  "updated": "2026-11-27T17:26-08:00"
+ },
+ "north-fork-tolt": {
+  "error": null,
+  "last_date": "2026-11-26",
+  "rows_fetched": 4075,
+  "updated": "2026-11-27T17:26-08:00"
+ },
+ "patterson-creek": {
+  "error": null,
+  "last_date": "2025-07-09",
+  "rows_fetched": 3557,
+  "updated": "2026-11-27T17:26-08:00"
+ },
+ "phelps-creek": {
+  "error": null,
+  "last_date": "2026-11-26",
+  "rows_fetched": 2591,
+  "updated": "2026-11-27T17:26-08:00"
+ },
+ "raging-river": {
+  "error": null,
+  "last_date": "2026-11-26",
+  "rows_fetched": 4075,
+  "updated": "2026-11-27T17:26-08:00"
+ },
+ "ribary-creek": {
+  "error": null,
+  "last_date": "2025-12-08",
+  "rows_fetched": 3634,
+  "updated": "2026-11-27T17:26-08:00"
+ },
+ "snoqualmie-carnation": {
+  "error": null,
+  "last_date": "2026-11-26",
+  "rows_fetched": 4049,
+  "updated": "2026-11-27T17:26-08:00"
+ },
+ "snoqualmie-falls": {
+  "error": null,
+  "last_date": "2026-11-26",
+  "rows_fetched": 4075,
+  "updated": "2026-11-27T17:26-08:00"
+ },
+ "south-fork-snoqualmie": {
+  "error": null,
+  "last_date": "2026-11-26",
+  "rows_fetched": 4075,
+  "updated": "2026-11-27T17:26-08:00"
+ },
+ "south-fork-tolt": {
+  "error": null,
+  "last_date": "2026-11-26",
+  "rows_fetched": 4075,
+  "updated": "2026-11-27T17:26-08:00"
+ },
+ "south-fork-tolt-inflow": {
+  "error": null,
+  "last_date": "2026-11-26",
+  "rows_fetched": 4075,
+  "updated": "2026-11-27T17:26-08:00"
+ },
+ "tolt-river": {
+  "error": null,
+  "last_date": "2026-11-26",
+  "rows_fetched": 4075,
+  "updated": "2026-11-27T17:26-08:00"
+ }
+}

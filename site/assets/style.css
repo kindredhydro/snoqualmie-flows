@@ -45,7 +45,7 @@ h2 { font-size: 1.05rem; margin: 0; }
 .crumb { margin: 0; font-size: .85rem; color: var(--text-secondary); }
 
 .site-header {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 12px 36px;
   padding: 10px 20px; background: var(--surface-1); border-bottom: 1px solid var(--border);
   position: sticky; top: 0; z-index: 5;
 }
@@ -112,7 +112,8 @@ tr.change td { color: var(--text-secondary); }
 .site-footer { max-width: 1100px; margin: 0 auto; padding: 0 20px 30px; font-size: .78rem; color: var(--text-secondary); }
 
 /* ---- header links + map page */
-.header-links { display: flex; align-items: center; gap: 18px; }
+.header-links { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; }
+@media (max-width: 700px) { .gauge-menu { position: static; } .gauge-menu nav { left: 10px; right: 10px; width: auto; top: 100%; } }
 .header-links > a { text-decoration: none; }
 main.wide { max-width: 1400px; }
 .map-wrap { display: grid; grid-template-columns: 1fr 300px; gap: 12px; height: calc(100vh - 210px); min-height: 480px; }

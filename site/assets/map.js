@@ -29,9 +29,12 @@
       layer.on("mouseout", () => subbasins.resetStyle(layer));
     },
   }).addTo(map);
+  const tempLayer = L.layerGroup().addTo(map);
+  const tempIcon = L.divIcon({ className: "temp-marker", iconSize: [14, 14], iconAnchor: [7, 7], popupAnchor: [0, -8], tooltipAnchor: [0, -8] });
   L.control.layers(bases, {
     "Snoqualmie basin boundary": basin,
     "Tributary subwatersheds (red)": subbasins,
+    "Water temperature recorders": tempLayer,
     "Rivers and streams (USGS)": hydro,
   }, { collapsed: true }).addTo(map);
   const getJSON = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
@@ -41,7 +44,10 @@
   ]).then(() => { subbasins.bringToBack(); basin.bringToFront(); });
   L.control.scale({ imperial: true, metric: false }).addTo(map);
 
-  fetch("data/index.json", { cache: "no-cache" }).then((r) => r.json()).then((idx) => {
+  Promise.all([
+    fetch("data/index.json", { cache: "no-cache" }).then((r) => r.json()),
+    fetch("data/temp/index.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => ({ gauges: [] })),
+  ]).then(([idx, tidx]) => {
     const now = new Date();
     const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
     const monthName = MONTHS[now.getMonth()];
@@ -74,6 +80,25 @@
 
       if (g.group !== group) { group = g.group; html += `<li class="grp">${esc(group)}</li>`; }
       html += `<li data-slug="${g.slug}"><i class="dot ${isUsgs ? "usgs" : "kc"}"></i><span>${esc(g.short)}</span><span class="flow">${latest ? fmt(latest[1]) + " cfs" : ""}</span></li>`;
+    }
+    // ---- water temperature recorders (King County)
+    html += `<li class="grp">Water temperature</li>`;
+    for (const t of tidx.gauges) {
+      if (t.lat == null) continue;
+      const m = L.marker([t.lat, t.lon], { icon: tempIcon, keyboard: true, title: t.short }).addTo(tempLayer);
+      const latest = t.latest;
+      const value = latest
+        ? `${latest[1].toFixed(1)} °F <span class="meta">daily mean, ${fmtDate(latest[0])}</span>`
+        : t.latest_month ? `${t.latest_month[1].toFixed(1)} °F <span class="meta">${MONTHS[+t.latest_month[0].slice(5) - 1]} ${t.latest_month[0].slice(0, 4)} mean</span>` : "No recent data";
+      m.bindPopup(`<h3>${esc(t.name)}</h3>
+        <div class="meta">King County water temperature site ${esc(t.site_id)}</div>
+        <div class="val">${value}</div>
+        ${t.month_median != null ? `<div>Median ${monthName} temperature: ${t.month_median.toFixed(1)} °F</div>` : ""}
+        <div style="margin-top:6px"><a href="temperature/${t.slug}.html">Open temperature page &rarr;</a>${t.flow_slug ? ` · <a href="gauges/${t.flow_slug}.html">Flow</a>` : ""}</div>`);
+      m.bindTooltip(esc(t.short), { direction: "top" });
+      markers[t.slug] = m;
+      bounds.push([t.lat, t.lon]);
+      html += `<li data-slug="${t.slug}"><i class="sq"></i><span>${esc(t.short)}</span><span class="flow">${latest ? latest[1].toFixed(1) + " °F" : ""}</span></li>`;
     }
     list.innerHTML = html;
     basinLoaded.then(() => {

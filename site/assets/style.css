@@ -143,3 +143,6 @@ main.wide { max-width: 1400px; }
 .map-legend { flex-wrap: wrap; row-gap: 4px; }
 .basin-key.sub { border-color: #d7261e; background: transparent; }
 .map-link { margin: 0 0 4px; font-weight: 600; }
+.temp-marker, .sq { background: #00b894; border: 2px solid #fff; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.45); }
+.sq { display: inline-block; width: 10px; height: 10px; vertical-align: -1px; }
+@media (prefers-color-scheme: dark) { .temp-marker, .sq { background: #00a888; } }

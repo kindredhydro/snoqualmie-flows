@@ -86,3 +86,19 @@ def test_monthly_from_daily_completeness():
     assert m["2026-10"] == (10.0, 31, True)
     assert m["2026-09"][2] is False
     assert m["2026-11"][2] is False       # current month never complete
+
+
+TEMP_BOXES = """<input id="p0" type="checkbox" name="ctl00$kcMasterPagePlaceHolder$ParameterDropDownList$ParameterDropDownList_0"><label for="p0">Water Temperature (C)</label>"""
+TEMP_CSV = ("Site_Code,Collect Date (local),Water Temperature (\xb0C),E = Estimate; W = Warning; P = Provisional\r\n"
+            "MS_01,1/1/2026,4.77,W,\r\nMS_01,1/2/2026,10.00,\r\n")
+
+
+def test_king_county_temperature_converts_to_fahrenheit():
+    s = FakeSession([
+        Resp(text=FORM.format(n=0, sel="", boxes="")),
+        Resp(text=FORM.format(n=1, sel="selected", boxes=TEMP_BOXES)),
+        Resp(text=FORM.format(n=2, sel="selected", boxes=TEMP_BOXES)),
+        Resp(content=TEMP_CSV.encode("cp1252"), ctype="application/x-msdownload; charset=Windows-1252"),
+    ])
+    rows = update.fetch_kc(s, "2003", date(2026, 1, 1), date(2026, 1, 2), kind="temp")
+    assert rows == {"2026-01-01": (40.59, "W"), "2026-01-02": (50.0, "A")}

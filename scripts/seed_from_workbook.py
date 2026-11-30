@@ -1,6 +1,6 @@
 """Seed monthly flow history for each gauge from the Snoqualmie basin workbook.
 
-Usage:  python scripts/seed_from_workbook.py "path/to/Snoq Basin Flow Data.xlsx"
+Usage:  python scripts/seed_from_workbook.py "Snoq Basin Flow Data.xlsx" ["Snoq Basin Water Temp Data.xlsx"]
 
 Writes data/seed/<slug>.json with the monthly mean flows (cfs) from each gauge's
 sheet, plus gauge facts from the Summary sheet and instream flow targets from the
@@ -114,5 +114,39 @@ def main(xlsx):
         print(f"{g['slug']:28s} {len(keys):4d} months  {keys[0] if keys else '-'} .. {keys[-1] if keys else '-'}")
 
 
+def temp_facts(wb):
+    """Site facts from the temperature workbook's Summary sheet."""
+    facts, seen = {}, False
+    for r in wb["Summary"].iter_rows(values_only=True):
+        if r and r[0] == "Site":
+            seen = True
+            continue
+        if seen and r and isinstance(r[0], str) and r[1]:
+            facts[r[0].strip()] = {
+                "tributary": r[1],
+                "elevation_ft": r[2] if isinstance(r[2], (int, float)) else None,
+                "headwater_elevation_ft": r[3] if isinstance(r[3], (int, float)) else None,
+                "confluence": r[4],
+            }
+    return facts
+
+
+def main_temperature(xlsx):
+    cfg = json.loads((ROOT / "gauges.json").read_text())
+    wb = openpyxl.load_workbook(xlsx, read_only=True, data_only=True)
+    facts = temp_facts(wb)
+    out_dir = ROOT / "data" / "seed" / "temp"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for t in cfg["temperature_sites"]:
+        monthly = monthly_table(wb[t["sheet"]])   # monthly mean water temperature, deg F
+        seed = {"slug": t["slug"], "source_sheet": t["sheet"], "facts": facts.get(t["code"], {}),
+                "instream": [], "monthly": dict(sorted(monthly.items()))}
+        (out_dir / f"{t['slug']}.json").write_text(json.dumps(seed, indent=1, default=str))
+        keys = sorted(monthly)
+        print(f"{t['slug']:20s} {len(keys):4d} months  {keys[0] if keys else '-'} .. {keys[-1] if keys else '-'}")
+
+
 if __name__ == "__main__":
     main(sys.argv[1] if len(sys.argv) > 1 else ROOT / "Snoq Basin Flow Data.xlsx")
+    if len(sys.argv) > 2:
+        main_temperature(sys.argv[2])

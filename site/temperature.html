@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snoqualmie River Basin Water Temperature Gauges</title>
+<link rel="stylesheet" href="assets/style.css?v=21115064">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M1 10c2-2 4 2 7 0s5-2 7 0v5H1z' fill='%23257de0'/></svg>">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">Snoqualmie River Basin flows</a>
+  <div class="header-links"><a href="index.html">Stream flow</a><a href="temperature.html">Water temperature</a><a href="map.html">Map</a>
+  <details class="gauge-menu"><summary>All gauges</summary><nav><div class="nav-group"><span>Mainstem</span><a href="gauges/snoqualmie-carnation.html">Mainstem at Carnation</a><a href="gauges/snoqualmie-falls.html">Snoqualmie Falls</a></div><div class="nav-group"><span>Forks</span><a href="gauges/north-fork-snoqualmie.html">North Fork Snoqualmie</a><a href="gauges/middle-fork-snoqualmie.html">Middle Fork Snoqualmie</a><a href="gauges/south-fork-snoqualmie.html">South Fork Snoqualmie</a></div><div class="nav-group"><span>Tributaries</span><a href="gauges/raging-river.html">Raging River</a></div><div class="nav-group"><span>Tolt</span><a href="gauges/tolt-river.html">Tolt River</a><a href="gauges/north-fork-tolt.html">North Fork Tolt</a><a href="gauges/south-fork-tolt.html">South Fork Tolt</a><a href="gauges/south-fork-tolt-inflow.html">SF Tolt inflow</a><a href="gauges/phelps-creek.html">Phelps Creek</a></div><div class="nav-group"><span>Lowland tributaries</span><a href="gauges/cherry-creek.html">05A Cherry Creek</a><a href="gauges/griffin-creek.html">21A Griffin Creek</a><a href="gauges/harris-creek.html">22A Harris Creek</a><a href="gauges/patterson-creek.html">48AN Patterson Creek</a></div><div class="nav-group"><span>North Bend tributaries</span><a href="gauges/clough-creek.html">55A Clough Creek</a><a href="gauges/ribary-creek.html">55B Ribary Creek</a><a href="gauges/gardiner-creek.html">55C Gardiner Creek</a></div></nav></details></div>
+</header>
+<main>
+  <h1>Snoqualmie River Basin Water Temperature Gauges</h1>
+  <p class="lede">Latest daily mean water temperature at each King County recorder, compared with the long-term median
+  for this month. Temperature recorders are downloaded in the field a few times a year, so many sites update in batches.</p>
+  <p class="map-link"><a href="map.html">Map Showing Locations of Each Gauge and the Basin Boundaries &rarr;</a></p>
+  <p class="map-link"><a href="index.html">River Stream Flow Gauges &rarr;</a></p>
+  <div id="cards" class="cards" data-kind="temp" data-src="data/temp/index.json" aria-live="polite"><p>Loading…</p></div>
+</main>
+<footer class="site-footer">
+  Daily mean water temperature from the
+  <a href="https://green2.kingcounty.gov/hydrology/">King County Hydrologic Information Center</a>, converted from °C to °F.
+  Historical monthly means from the Snoqualmie basin water temperature workbook. Recent values are provisional.
+  <span id="generated"></span>
+</footer>
+<script src="assets/home.js?v=93061285"></script>
+</body></html>

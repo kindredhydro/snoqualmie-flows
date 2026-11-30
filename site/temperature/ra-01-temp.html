@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RA_01 Raging River mouth water temperature | Snoqualmie River Basin</title>
+<link rel="stylesheet" href="../assets/style.css?v=21115064">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M1 10c2-2 4 2 7 0s5-2 7 0v5H1z' fill='%23257de0'/></svg>">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../index.html">Snoqualmie River Basin flows</a>
+  <div class="header-links"><a href="../index.html">Stream flow</a><a href="../temperature.html">Water temperature</a><a href="../map.html">Map</a>
+  <details class="gauge-menu"><summary>All gauges</summary><nav><div class="nav-group"><span>Mainstem</span><a href="../gauges/snoqualmie-carnation.html">Mainstem at Carnation</a><a href="../gauges/snoqualmie-falls.html">Snoqualmie Falls</a></div><div class="nav-group"><span>Forks</span><a href="../gauges/north-fork-snoqualmie.html">North Fork Snoqualmie</a><a href="../gauges/middle-fork-snoqualmie.html">Middle Fork Snoqualmie</a><a href="../gauges/south-fork-snoqualmie.html">South Fork Snoqualmie</a></div><div class="nav-group"><span>Tributaries</span><a href="../gauges/raging-river.html">Raging River</a></div><div class="nav-group"><span>Tolt</span><a href="../gauges/tolt-river.html">Tolt River</a><a href="../gauges/north-fork-tolt.html">North Fork Tolt</a><a href="../gauges/south-fork-tolt.html">South Fork Tolt</a><a href="../gauges/south-fork-tolt-inflow.html">SF Tolt inflow</a><a href="../gauges/phelps-creek.html">Phelps Creek</a></div><div class="nav-group"><span>Lowland tributaries</span><a href="../gauges/cherry-creek.html">05A Cherry Creek</a><a href="../gauges/griffin-creek.html">21A Griffin Creek</a><a href="../gauges/harris-creek.html">22A Harris Creek</a><a href="../gauges/patterson-creek.html">48AN Patterson Creek</a></div><div class="nav-group"><span>North Bend tributaries</span><a href="../gauges/clough-creek.html">55A Clough Creek</a><a href="../gauges/ribary-creek.html">55B Ribary Creek</a><a href="../gauges/gardiner-creek.html">55C Gardiner Creek</a></div></nav></details></div>
+</header>
+<main id="gauge" data-slug="ra-01-temp">
+  <p class="crumb"><a href="../temperature.html">All temperature gauges</a> / Tributaries</p>
+  <h1>Raging River at mouth: water temperature</h1>
+  <p class="lede">King County site RA_01 <span id="source-link"></span></p>
+  <p id="note" class="note" hidden></p>
+  <p id="error" class="note warn" hidden></p>
+
+  <section class="tiles" id="tiles"></section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Water temperature</h2>
+      <div class="controls">
+        <span role="group" aria-label="Values"><button data-view="daily" aria-pressed="true">Daily mean</button><button data-view="monthly">Monthly mean</button></span>
+        <span role="group" aria-label="Time range"><button data-range="365" aria-pressed="true">1 year</button><button data-range="1095">3 years</button><button data-range="all">All</button></span>
+      </div>
+    </div>
+    <div class="chart-box"><canvas id="daily-chart" aria-label="Water temperature chart"></canvas></div>
+    <p class="hint" id="daily-hint"></p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Seasonal pattern: monthly mean temperature</h2>
+      <div class="controls"><label>Compare year <select id="year-pick"></select></label></div></div>
+    <div class="chart-box"><canvas id="monthly-chart" aria-label="Monthly mean temperature by month chart"></canvas></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>January, annual and August mean temperature by year</h2></div>
+    <div class="chart-box short"><canvas id="annual-chart" aria-label="January, annual and August mean temperature chart"></canvas></div>
+    <p class="hint">Annual mean is shown only for years with all 12 months of data.</p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Monthly statistics</h2></div>
+    <div class="table-wrap"><table id="stats-table"></table></div>
+  </section>
+
+  <details class="panel">
+    <summary><h2>Monthly mean temperature table (°F)</h2></summary>
+    <p class="hint">Values from the temperature workbook, replaced by King County daily data where a full month is available. <a id="csv-link" download>Download daily values (CSV)</a></p>
+    <div class="table-wrap"><table id="monthly-table"></table></div>
+  </details>
+</main>
+<footer class="site-footer">
+  Daily mean water temperature from the
+  <a href="https://green2.kingcounty.gov/hydrology/">King County Hydrologic Information Center</a>, converted from °C to °F.
+  Historical monthly means from the Snoqualmie basin water temperature workbook. Recent values are provisional.
+  <span id="generated"></span>
+</footer>
+<script src="../assets/chart.umd.js?v=38a8885b"></script>
+<script src="../assets/temp.js?v=64a2f0f6"></script>
+</body></html>

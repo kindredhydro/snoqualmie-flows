@@ -37,7 +37,7 @@ def nav(cfg, prefix, current=None):
         items.append(f'<div class="nav-group"><span>{html.escape(grp)}</span>{links}</div>')
     return f"""<header class="site-header">
   <a class="brand" href="{prefix}index.html">{html.escape(cfg["basin"])} flows</a>
-  <div class="header-links"><a href="{prefix}map.html">Map</a>
+  <div class="header-links"><a href="{prefix}index.html">Stream flow</a><a href="{prefix}temperature.html">Water temperature</a><a href="{prefix}map.html">Map</a>
   <details class="gauge-menu"><summary>All gauges</summary><nav>{''.join(items)}</nav></details></div>
 </header>
 """
@@ -53,12 +53,22 @@ FOOT = """<footer class="site-footer">
 """
 
 
+FOOT_TEMP = """<footer class="site-footer">
+  Daily mean water temperature from the
+  <a href="https://green2.kingcounty.gov/hydrology/">King County Hydrologic Information Center</a>, converted from °C to °F.
+  Historical monthly means from the Snoqualmie basin water temperature workbook. Recent values are provisional.
+  <span id="generated"></span>
+</footer>
+"""
+
+
 def index_page(cfg):
     return head("Snoqualmie River Basin Stream Flow Gauges", "") + nav(cfg, "") + """<main>
   <h1>Snoqualmie River Basin Stream Flow Gauges</h1>
   <p class="lede">Latest daily mean flow at each gauge, compared with the long-term median for this month.
   Updated every morning from USGS and King County.</p>
   <p class="map-link"><a href="map.html">Map Showing Locations of Each Gauge and the Basin Boundaries &rarr;</a></p>
+  <p class="map-link"><a href="temperature.html">River Water Temperature Gauges &rarr;</a></p>
   <div id="cards" class="cards" aria-live="polite"><p>Loading…</p></div>
 </main>
 """ + FOOT + """<script src="assets/home.js"></script>
@@ -73,13 +83,14 @@ def map_page(cfg):
     ) + nav(cfg, "") + """<main class="wide">
   <p class="crumb"><a href="index.html">All gauges</a> / Map</p>
   <h1>Gauge locations</h1>
-  <p class="lede">All stream gauges in the basin. Click a marker for the latest flow and a link to the gauge page. The black outline is the Snoqualmie watershed (USGS HUC 17110010); red lines are its tributary subwatersheds (HUC-12). Hover over one for its name.</p>
+  <p class="lede">All stream flow gauges and water temperature recorders in the basin. Click a marker for the latest flow and a link to the gauge page. The black outline is the Snoqualmie watershed (USGS HUC 17110010); red lines are its tributary subwatersheds (HUC-12). Hover over one for its name.</p>
   <div class="map-wrap">
     <div id="map" role="application" aria-label="Map of stream gauges"></div>
     <aside class="map-list" aria-label="Gauge list">
       <div class="map-legend">
         <span><i class="dot usgs"></i> USGS gauge</span>
         <span><i class="dot kc"></i> King County gauge</span>
+        <span><i class="sq"></i> Water temperature recorder</span>
         <span><i class="basin-key"></i> Basin boundary</span>
         <span><i class="basin-key sub"></i> Tributary subwatersheds</span>
       </div>
@@ -89,6 +100,71 @@ def map_page(cfg):
 </main>
 """ + FOOT + """<script src="assets/leaflet/leaflet.js"></script>
 <script src="assets/map.js"></script>
+</body></html>
+"""
+
+
+def temperature_index_page(cfg):
+    return head("Snoqualmie River Basin Water Temperature Gauges", "") + nav(cfg, "") + """<main>
+  <h1>Snoqualmie River Basin Water Temperature Gauges</h1>
+  <p class="lede">Latest daily mean water temperature at each King County recorder, compared with the long-term median
+  for this month. Temperature recorders are downloaded in the field a few times a year, so many sites update in batches.</p>
+  <p class="map-link"><a href="map.html">Map Showing Locations of Each Gauge and the Basin Boundaries &rarr;</a></p>
+  <p class="map-link"><a href="index.html">River Stream Flow Gauges &rarr;</a></p>
+  <div id="cards" class="cards" data-kind="temp" data-src="data/temp/index.json" aria-live="polite"><p>Loading…</p></div>
+</main>
+""" + FOOT_TEMP + """<script src="assets/home.js"></script>
+</body></html>
+"""
+
+
+def temp_page(cfg, t):
+    return head(f"{t['short']} water temperature | {cfg['basin']}", "../") + nav(cfg, "../") + f"""<main id="gauge" data-slug="{t['slug']}">
+  <p class="crumb"><a href="../temperature.html">All temperature gauges</a> / {html.escape(t['group'])}</p>
+  <h1>{html.escape(t['name'])}: water temperature</h1>
+  <p class="lede">King County site {html.escape(t['code'])} <span id="source-link"></span></p>
+  <p id="note" class="note" hidden></p>
+  <p id="error" class="note warn" hidden></p>
+
+  <section class="tiles" id="tiles"></section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Water temperature</h2>
+      <div class="controls">
+        <span role="group" aria-label="Values"><button data-view="daily" aria-pressed="true">Daily mean</button><button data-view="monthly">Monthly mean</button></span>
+        <span role="group" aria-label="Time range"><button data-range="365" aria-pressed="true">1 year</button><button data-range="1095">3 years</button><button data-range="all">All</button></span>
+      </div>
+    </div>
+    <div class="chart-box"><canvas id="daily-chart" aria-label="Water temperature chart"></canvas></div>
+    <p class="hint" id="daily-hint"></p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Seasonal pattern: monthly mean temperature</h2>
+      <div class="controls"><label>Compare year <select id="year-pick"></select></label></div></div>
+    <div class="chart-box"><canvas id="monthly-chart" aria-label="Monthly mean temperature by month chart"></canvas></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>January, annual and August mean temperature by year</h2></div>
+    <div class="chart-box short"><canvas id="annual-chart" aria-label="January, annual and August mean temperature chart"></canvas></div>
+    <p class="hint">Annual mean is shown only for years with all 12 months of data.</p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Monthly statistics</h2></div>
+    <div class="table-wrap"><table id="stats-table"></table></div>
+  </section>
+
+  <details class="panel">
+    <summary><h2>Monthly mean temperature table (°F)</h2></summary>
+    <p class="hint">Values from the temperature workbook, replaced by King County daily data where a full month is available. <a id="csv-link" download>Download daily values (CSV)</a></p>
+    <div class="table-wrap"><table id="monthly-table"></table></div>
+  </details>
+</main>
+""" + FOOT_TEMP + f"""<script src="{CHART_JS}"></script>
+<script src="../assets/temp.js"></script>
 </body></html>
 """
 
@@ -164,6 +240,10 @@ def main():
     (site / "gauges").mkdir(parents=True, exist_ok=True)
     (site / "index.html").write_text(bust_cache(index_page(cfg), site))
     (site / "map.html").write_text(bust_cache(map_page(cfg), site))
+    (site / "temperature.html").write_text(bust_cache(temperature_index_page(cfg), site))
+    (site / "temperature").mkdir(exist_ok=True)
+    for t in cfg.get("temperature_sites", []):
+        (site / "temperature" / f"{t['slug']}.html").write_text(bust_cache(temp_page(cfg, t), site))
     for g in cfg["gauges"]:
         (site / "gauges" / f"{g['slug']}.html").write_text(bust_cache(gauge_page(cfg, g), site))
     print(f"wrote index, map + {len(cfg['gauges'])} gauge pages")

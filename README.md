@@ -16,6 +16,15 @@ discharge from USGS and King County.
 | `.github/workflows/update.yml` | Daily job (6:30 AM Pacific standard time): update, rebuild, commit data, publish to GitHub Pages |
 | `tests/` | Offline tests for the USGS and King County parsers |
 
+## Water temperature
+
+`temperature_sites` in `gauges.json` lists the 18 King County water temperature recorders from the
+*Snoq Basin Water Temp Data* workbook. Seed them with
+`python scripts/seed_from_workbook.py "Snoq Basin Flow Data.xlsx" "Snoq Basin Water Temp Data.xlsx"`.
+The daily job downloads King County's daily water temperature (°C, converted to °F) into
+`data/daily/temp/`, and pages are written to `site/temperature/`. Recorders are downloaded in the
+field a few times a year, so each run looks back 200 days to pick up new batches.
+
 ## Data sources
 
 * **USGS gauges** (11): [USGS Water Data OGC API](https://api.waterdata.usgs.gov/), collection

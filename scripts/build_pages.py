@@ -54,8 +54,8 @@ FOOT = """<footer class="site-footer">
 
 
 def index_page(cfg):
-    return head(f"{cfg['basin']} flows", "") + nav(cfg, "") + """<main>
-  <h1>Snoqualmie River basin stream gauges</h1>
+    return head("Snoqualmie River Basin Stream Flow Gauges", "") + nav(cfg, "") + """<main>
+  <h1>Snoqualmie River Basin Stream Flow Gauges</h1>
   <p class="lede">Latest daily mean flow at each gauge, compared with the long-term median for this month.
   Updated every morning from USGS and King County.</p>
   <p class="map-link"><a href="map.html">Map Showing Locations of Each Gauge and the Basin Boundaries &rarr;</a></p>

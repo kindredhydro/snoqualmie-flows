@@ -91,7 +91,6 @@ def map_page(cfg):
         '<link rel="stylesheet" href="assets/style.css">',
         '<link rel="stylesheet" href="assets/leaflet/leaflet.css">\n<link rel="stylesheet" href="assets/style.css">'
     ) + nav(cfg, "") + """<main class="wide">
-  <p class="crumb"><a href="index.html">All gauges</a> / Map</p>
   <h1>Locations of Stream Flow Gauges and Water Temperature Recorder Locations</h1>
   <p class="lede">All stream flow gauges and water temperature recorders in the basin. Click a marker for the latest flow and a link to the gauge page. The black outline is the Snoqualmie watershed (USGS HUC 17110010); red lines are its tributary subwatersheds (HUC-12). Hover over one for its name.</p>
   <div class="map-wrap">

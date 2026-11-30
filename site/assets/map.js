@@ -18,8 +18,25 @@
     style: { color: "#2b2b2b", weight: 2.5, opacity: 0.85, fillColor: "#257de0", fillOpacity: 0.05 },
     interactive: false,
   }).addTo(map);
-  L.control.layers(bases, { "Snoqualmie basin boundary": basin, "Rivers and streams (USGS)": hydro }, { collapsed: true }).addTo(map);
-  const basinLoaded = fetch("data/snoqualmie-basin.geojson").then((r) => r.json()).then((gj) => { basin.addData(gj); basin.bringToBack(); }).catch(() => {});
+  const subbasins = L.geoJSON(null, {
+    style: { color: "#d7261e", weight: 1.75, opacity: 0.9, fill: true, fillOpacity: 0 },
+    onEachFeature: (f, layer) => {
+      const p = f.properties;
+      layer.bindTooltip(`<strong>${esc(p.name)}</strong><br>${p.area_sq_mi} sq mi · HUC ${esc(p.huc)}`, { sticky: true, direction: "top", offset: [0, -6] });
+      layer.on("mouseover", () => layer.setStyle({ weight: 3, fillColor: "#d7261e", fillOpacity: 0.08 }));
+      layer.on("mouseout", () => subbasins.resetStyle(layer));
+    },
+  }).addTo(map);
+  L.control.layers(bases, {
+    "Snoqualmie basin boundary": basin,
+    "Tributary subwatersheds (red)": subbasins,
+    "Rivers and streams (USGS)": hydro,
+  }, { collapsed: true }).addTo(map);
+  const getJSON = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  const basinLoaded = Promise.allSettled([
+    getJSON("data/snoqualmie-subbasins.geojson").then((gj) => subbasins.addData(gj)),
+    getJSON("data/snoqualmie-basin.geojson").then((gj) => basin.addData(gj)),
+  ]).then(() => { subbasins.bringToBack(); basin.bringToFront(); });
   L.control.scale({ imperial: true, metric: false }).addTo(map);
 
   fetch("data/index.json", { cache: "no-cache" }).then((r) => r.json()).then((idx) => {

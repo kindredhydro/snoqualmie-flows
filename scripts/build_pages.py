@@ -71,7 +71,7 @@ def map_page(cfg):
         '<link rel="stylesheet" href="assets/leaflet/leaflet.css">\n<link rel="stylesheet" href="assets/style.css">'
     ) + nav(cfg, "") + """<main class="wide">
   <h1>Gauge locations</h1>
-  <p class="lede">All stream gauges in the basin. Click a marker for the latest flow and a link to the gauge page. The outline is the Snoqualmie watershed (USGS HUC 17110010).</p>
+  <p class="lede">All stream gauges in the basin. Click a marker for the latest flow and a link to the gauge page. The black outline is the Snoqualmie watershed (USGS HUC 17110010); red lines are its tributary subwatersheds (HUC-12). Hover over one for its name.</p>
   <div class="map-wrap">
     <div id="map" role="application" aria-label="Map of stream gauges"></div>
     <aside class="map-list" aria-label="Gauge list">
@@ -79,6 +79,7 @@ def map_page(cfg):
         <span><i class="dot usgs"></i> USGS</span>
         <span><i class="dot kc"></i> King County</span>
         <span><i class="basin-key"></i> Basin boundary</span>
+        <span><i class="basin-key sub"></i> Tributary subwatersheds</span>
       </div>
       <ol id="map-list"></ol>
     </aside>

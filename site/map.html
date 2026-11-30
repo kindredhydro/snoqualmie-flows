@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gauge map | Snoqualmie River Basin flows</title>
 <link rel="stylesheet" href="assets/leaflet/leaflet.css?v=ec929f11">
-<link rel="stylesheet" href="assets/style.css?v=bc9f5743">
+<link rel="stylesheet" href="assets/style.css?v=54327724">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M1 10c2-2 4 2 7 0s5-2 7 0v5H1z' fill='%23257de0'/></svg>">
 </head>
 <body>
@@ -16,7 +16,7 @@
 </header>
 <main class="wide">
   <h1>Gauge locations</h1>
-  <p class="lede">All stream gauges in the basin. Click a marker for the latest flow and a link to the gauge page. The outline is the Snoqualmie watershed (USGS HUC 17110010).</p>
+  <p class="lede">All stream gauges in the basin. Click a marker for the latest flow and a link to the gauge page. The black outline is the Snoqualmie watershed (USGS HUC 17110010); red lines are its tributary subwatersheds (HUC-12). Hover over one for its name.</p>
   <div class="map-wrap">
     <div id="map" role="application" aria-label="Map of stream gauges"></div>
     <aside class="map-list" aria-label="Gauge list">
@@ -24,6 +24,7 @@
         <span><i class="dot usgs"></i> USGS</span>
         <span><i class="dot kc"></i> King County</span>
         <span><i class="basin-key"></i> Basin boundary</span>
+        <span><i class="basin-key sub"></i> Tributary subwatersheds</span>
       </div>
       <ol id="map-list"></ol>
     </aside>
@@ -37,5 +38,5 @@
   <span id="generated"></span>
 </footer>
 <script src="assets/leaflet/leaflet.js?v=5a640ff8"></script>
-<script src="assets/map.js?v=81262dbd"></script>
+<script src="assets/map.js?v=39cc0d53"></script>
 </body></html>

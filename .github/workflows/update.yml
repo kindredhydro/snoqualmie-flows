@@ -43,6 +43,9 @@ jobs:
             python scripts/update.py
           fi
 
+      - name: Fetch watershed boundaries (only if missing)
+        run: python scripts/fetch_boundaries.py --if-missing || echo "boundary download failed; map shows gauges only"
+
       - name: Build pages
         run: python scripts/build_pages.py
 

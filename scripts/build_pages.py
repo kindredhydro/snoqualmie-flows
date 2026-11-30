@@ -58,6 +58,7 @@ def index_page(cfg):
   <h1>Snoqualmie River basin stream gauges</h1>
   <p class="lede">Latest daily mean flow at each gauge, compared with the long-term median for this month.
   Updated every morning from USGS and King County.</p>
+  <p class="map-link"><a href="map.html">Map Showing Locations of Each Gauge and the Basin Boundaries &rarr;</a></p>
   <div id="cards" class="cards" aria-live="polite"><p>Loading…</p></div>
 </main>
 """ + FOOT + """<script src="assets/home.js"></script>

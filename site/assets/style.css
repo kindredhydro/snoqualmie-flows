@@ -142,3 +142,4 @@ main.wide { max-width: 1400px; }
 .basin-key { display: inline-block; width: 14px; height: 10px; border: 2px solid #2b2b2b; background: rgba(37,125,224,.08); border-radius: 2px; vertical-align: -1px; }
 .map-legend { flex-wrap: wrap; row-gap: 4px; }
 .basin-key.sub { border-color: #d7261e; background: transparent; }
+.map-link { margin: 0 0 4px; font-weight: 600; }

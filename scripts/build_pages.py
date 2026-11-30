@@ -35,10 +35,20 @@ def nav(cfg, prefix, current=None):
             f'<a href="{prefix}gauges/{g["slug"]}.html"{" aria-current=page" if g["slug"] == current else ""}>{html.escape(g["short"])}</a>'
             for g in gs)
         items.append(f'<div class="nav-group"><span>{html.escape(grp)}</span>{links}</div>')
+    tgroups = {}
+    for t in cfg.get("temperature_sites", []):
+        tgroups.setdefault(t["group"], []).append(t)
+    titems = []
+    for grp, ts in tgroups.items():
+        links = "".join(
+            f'<a href="{prefix}temperature/{t["slug"]}.html"{" aria-current=page" if t["slug"] == current else ""}>{html.escape(t["short"])}</a>'
+            for t in ts)
+        titems.append(f'<div class="nav-group"><span>{html.escape(grp)}</span>{links}</div>')
     return f"""<header class="site-header">
   <a class="brand" href="{prefix}index.html">{html.escape(cfg["basin"])} River Flows and Temperatures</a>
   <div class="header-links"><a href="{prefix}index.html">Stream flow</a><a href="{prefix}temperature.html">Water temperature</a><a href="{prefix}map.html">Map</a>
-  <details class="gauge-menu"><summary>All gauges</summary><nav>{''.join(items)}</nav></details></div>
+  <details class="gauge-menu" name="navmenu"><summary>All Flow Gauges</summary><nav>{''.join(items)}</nav></details>
+  <details class="gauge-menu" name="navmenu"><summary>All Temperature Gauges</summary><nav>{''.join(titems)}</nav></details></div>
 </header>
 """
 
@@ -119,7 +129,7 @@ def temperature_index_page(cfg):
 
 
 def temp_page(cfg, t):
-    return head(f"{t['short']} water temperature | {cfg['basin']}", "../") + nav(cfg, "../") + f"""<main id="gauge" data-slug="{t['slug']}">
+    return head(f"{t['short']} water temperature | {cfg['basin']}", "../") + nav(cfg, "../", t["slug"]) + f"""<main id="gauge" data-slug="{t['slug']}">
   <p class="crumb"><a href="../temperature.html">All temperature gauges</a> / {html.escape(t['group'])}</p>
   <h1>{html.escape(t['name'])}: water temperature</h1>
   <p class="lede">King County site {html.escape(t['code'])} <span id="source-link"></span></p>

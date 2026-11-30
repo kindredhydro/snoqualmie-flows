@@ -1,4 +1,4 @@
-"""Generate the static HTML pages: site/index.html and one site/gauges/<slug>.html per gauge.
+"""Generate the static HTML pages: site/index.html (map), site/streamflow.html, and one site/gauges/<slug>.html per gauge.
 
 Pages are thin shells; each loads its numbers from site/data/*.json (written by
 update.py), so this only needs re-running when gauges.json changes.
@@ -46,7 +46,7 @@ def nav(cfg, prefix, current=None):
         titems.append(f'<div class="nav-group"><span>{html.escape(grp)}</span>{links}</div>')
     return f"""<header class="site-header">
   <a class="brand" href="{prefix}index.html">{html.escape(cfg["basin"])} River Flows and Temperatures</a>
-  <div class="header-links"><a href="{prefix}map.html">Map</a><a href="{prefix}index.html">Streamflow Summary</a><a href="{prefix}temperature.html">Water Temperature Summary</a>
+  <div class="header-links"><a href="{prefix}index.html">Map</a><a href="{prefix}streamflow.html">Streamflow Summary</a><a href="{prefix}temperature.html">Water Temperature Summary</a>
   <details class="gauge-menu" name="navmenu"><summary>All Flow Gauges</summary><nav>{''.join(items)}</nav></details>
   <details class="gauge-menu" name="navmenu"><summary>All Temperature Gauges</summary><nav>{''.join(titems)}</nav></details></div>
 </header>
@@ -77,7 +77,7 @@ def index_page(cfg):
   <h1>Snoqualmie River Basin Stream Flow Gauges</h1>
   <p class="lede">Latest daily mean flow at each gauge, compared with the long-term median for this month.
   Updated every morning from USGS and King County.</p>
-  <p class="map-link"><a href="map.html">Map Showing Locations of Each Gauge and the Basin Boundaries &rarr;</a></p>
+  <p class="map-link"><a href="index.html">Map Showing Locations of Each Gauge and the Basin Boundaries &rarr;</a></p>
   <p class="map-link"><a href="temperature.html">River Water Temperature Gauges &rarr;</a></p>
   <div id="cards" class="cards" aria-live="polite"><p>Loading…</p></div>
 </main>
@@ -118,8 +118,8 @@ def temperature_index_page(cfg):
   <h1>Snoqualmie River Basin Water Temperature Recorders</h1>
   <p class="lede">Latest daily mean water temperature at each King County recorder, compared with the long-term median
   for this month. Temperature recorders are downloaded in the field a few times a year, so many sites update in batches. The three gauges that update daily are 21A Griffin Creek, 22A Harris Creek, and 05A Cherry Creek.</p>
-  <p class="map-link"><a href="map.html">Map Showing Locations of Each Gauge and the Basin Boundaries &rarr;</a></p>
-  <p class="map-link"><a href="index.html">River Stream Flow Gauges &rarr;</a></p>
+  <p class="map-link"><a href="index.html">Map Showing Locations of Each Gauge and the Basin Boundaries &rarr;</a></p>
+  <p class="map-link"><a href="streamflow.html">River Stream Flow Gauges &rarr;</a></p>
   <div id="cards" class="cards" data-kind="temp" data-src="data/temp/index.json" aria-live="polite"><p>Loading…</p></div>
 </main>
 """ + FOOT_TEMP + """<script src="assets/home.js"></script>
@@ -181,7 +181,7 @@ def temp_page(cfg, t):
 def gauge_page(cfg, g):
     sub = f"{g['owner']} gauge {g['site_id']}"
     return head(f"{g['short']} | {cfg['basin']} flows", "../") + nav(cfg, "../", g["slug"]) + f"""<main id="gauge" data-slug="{g['slug']}">
-  <p class="crumb"><a href="../index.html">All gauges</a> / {html.escape(g['group'])}</p>
+  <p class="crumb"><a href="../streamflow.html">All gauges</a> / {html.escape(g['group'])}</p>
   <h1>{html.escape(g['name'])}</h1>
   <p class="lede">{html.escape(sub)} <span id="source-link"></span></p>
   <p id="note" class="note" hidden></p>
@@ -247,8 +247,12 @@ def main():
     cfg = json.loads((ROOT / "gauges.json").read_text())
     site = ROOT / "site"
     (site / "gauges").mkdir(parents=True, exist_ok=True)
-    (site / "index.html").write_text(bust_cache(index_page(cfg), site))
-    (site / "map.html").write_text(bust_cache(map_page(cfg), site))
+    (site / "streamflow.html").write_text(bust_cache(index_page(cfg), site))
+    (site / "index.html").write_text(bust_cache(map_page(cfg), site))
+    # Old map address forwards to the new home page.
+    (site / "map.html").write_text('<!DOCTYPE html><meta charset="utf-8"><title>Map</title>'
+                                   '<meta http-equiv="refresh" content="0; url=index.html">'
+                                   '<link rel="canonical" href="index.html"><a href="index.html">Map</a>\n')
     (site / "temperature.html").write_text(bust_cache(temperature_index_page(cfg), site))
     (site / "temperature").mkdir(exist_ok=True)
     for t in cfg.get("temperature_sites", []):

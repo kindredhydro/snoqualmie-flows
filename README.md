@@ -11,7 +11,7 @@ discharge from USGS and King County.
 | `gauges.json` | The 18 gauges: name, owner, site ID, workbook sheet, instream-flow column |
 | `scripts/seed_from_workbook.py` | Reads the workbook into `data/seed/<gauge>.json` (monthly means, facts, instream targets) |
 | `scripts/update.py` | Downloads daily means, stores them in `data/daily/<gauge>.csv`, writes `site/data/*.json` |
-| `scripts/build_pages.py` | Writes `site/index.html` and `site/gauges/<gauge>.html` |
+| `scripts/build_pages.py` | Writes `site/index.html` (map home page), `site/streamflow.html`, `site/temperature.html` and `site/gauges/<gauge>.html` |
 | `site/` | The website. `site/assets` holds the CSS, page scripts and a vendored copy of Chart.js 4.4.4 (MIT) |
 | `.github/workflows/update.yml` | Daily job (6:30 AM Pacific standard time): update, rebuild, commit data, publish to GitHub Pages |
 | `tests/` | Offline tests for the USGS and King County parsers |

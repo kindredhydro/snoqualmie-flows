@@ -88,11 +88,11 @@ def map_page(cfg):
     <div id="map" role="application" aria-label="Map of stream gauges"></div>
     <aside class="map-list" aria-label="Gauge list">
       <div class="map-legend">
-        <span><i class="dot usgs"></i> USGS gauge</span>
-        <span><i class="dot kc"></i> King County gauge</span>
-        <span><i class="sq"></i> Water temperature recorder</span>
-        <span><i class="basin-key"></i> Basin boundary</span>
-        <span><i class="basin-key sub"></i> Tributary subwatersheds</span>
+        <label class="toggle-row"><input type="checkbox" id="toggle-flow" checked> Stream flow gauges</label>
+        <div class="key-row"><span><i class="dot usgs"></i> USGS</span><span><i class="dot kc"></i> King County</span></div>
+        <label class="toggle-row"><input type="checkbox" id="toggle-temp" checked> <i class="sq"></i> Water temperature recorders</label>
+        <label class="toggle-row"><input type="checkbox" id="toggle-basin" checked> <i class="basin-key"></i> Basin boundary</label>
+        <label class="toggle-row"><input type="checkbox" id="toggle-sub" checked> <i class="basin-key sub"></i> Tributary subwatersheds</label>
       </div>
       <ol id="map-list"></ol>
     </aside>

@@ -29,11 +29,13 @@
       layer.on("mouseout", () => subbasins.resetStyle(layer));
     },
   }).addTo(map);
+  const flowLayer = L.layerGroup().addTo(map);
   const tempLayer = L.layerGroup().addTo(map);
   const tempIcon = L.divIcon({ className: "temp-marker", iconSize: [14, 14], iconAnchor: [7, 7], popupAnchor: [0, -8], tooltipAnchor: [0, -8] });
   L.control.layers(bases, {
     "Snoqualmie basin boundary": basin,
     "Tributary subwatersheds (red)": subbasins,
+    "Stream flow gauges": flowLayer,
     "Water temperature recorders": tempLayer,
     "Rivers and streams (USGS)": hydro,
   }, { collapsed: true }).addTo(map);
@@ -59,7 +61,7 @@
       if (g.lat == null) continue;
       const isUsgs = g.owner === "USGS";
       const color = css(isUsgs ? "--series-1" : "--series-2");
-      const m = L.circleMarker([g.lat, g.lon], { radius: 8, color: "#ffffff", weight: 2, fillColor: color, fillOpacity: 1 }).addTo(map);
+      const m = L.circleMarker([g.lat, g.lon], { radius: 8, color: "#ffffff", weight: 2, fillColor: color, fillOpacity: 1 }).addTo(flowLayer);
 
       const latest = g.latest;
       const mtd = (g.spark || []).filter((p) => p[0].startsWith(ym)).map((p) => p[1]);
@@ -110,16 +112,19 @@
       const li = e.target.closest("li[data-slug]");
       if (!li) return;
       const m = markers[li.dataset.slug];
+      // if the site's layer is switched off, turn it back on so the marker can be shown
+      const layer = li.dataset.slug.endsWith("-temp") ? tempLayer : flowLayer;
+      if (!map.hasLayer(layer)) map.addLayer(layer);
       map.setView(m.getLatLng(), Math.max(map.getZoom(), 12));
       m.openPopup();
     });
     list.addEventListener("mouseover", (e) => {
       const li = e.target.closest("li[data-slug]");
-      if (li) markers[li.dataset.slug].openTooltip();
+      if (li && map.hasLayer(markers[li.dataset.slug])) markers[li.dataset.slug].openTooltip();
     });
     list.addEventListener("mouseout", (e) => {
       const li = e.target.closest("li[data-slug]");
-      if (li) markers[li.dataset.slug].closeTooltip();
+      if (li && map.hasLayer(markers[li.dataset.slug])) markers[li.dataset.slug].closeTooltip();
     });
     map.on("popupopen", (e) => {
       for (const [slug, m] of Object.entries(markers)) {
@@ -129,4 +134,23 @@
     });
     document.getElementById("generated").textContent = ` Data refreshed ${new Date(idx.generated).toLocaleString()}.`;
   });
+  // legend checkboxes switch the flow and temperature markers on and off,
+  // and stay in step with the same switches in the layers menu
+  const toggles = { "toggle-flow": flowLayer, "toggle-temp": tempLayer, "toggle-basin": basin, "toggle-sub": subbasins };
+  for (const [id, layer] of Object.entries(toggles)) {
+    const box = document.getElementById(id);
+    if (!box) continue;
+    box.addEventListener("change", () => { box.checked ? map.addLayer(layer) : map.removeLayer(layer); });
+  }
+  const sync = () => {
+    for (const [id, layer] of Object.entries(toggles)) {
+      const box = document.getElementById(id);
+      if (box) box.checked = map.hasLayer(layer);
+      document.querySelectorAll(`#map-list li[data-slug]`).forEach((li) => {
+        const isTemp = li.dataset.slug.endsWith("-temp");
+        li.classList.toggle("off", !map.hasLayer(isTemp ? tempLayer : flowLayer));
+      });
+    }
+  };
+  map.on("overlayadd overlayremove layeradd layerremove", sync);
 })();

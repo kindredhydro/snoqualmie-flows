@@ -146,3 +146,9 @@ main.wide { max-width: 1400px; }
 .temp-marker, .sq { background: #00b894; border: 2px solid #fff; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.45); }
 .sq { display: inline-block; width: 10px; height: 10px; vertical-align: -1px; }
 @media (prefers-color-scheme: dark) { .temp-marker, .sq { background: #00a888; } }
+.toggle-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; width: 100%; cursor: pointer; color: var(--text-primary); }
+.toggle-row span { color: var(--text-secondary); }
+.map-list li.off { opacity: .45; }
+.map-legend { flex-direction: column; gap: 4px; }
+.key-row { display: flex; gap: 14px; padding-left: 24px; color: var(--text-secondary); font-size: .8rem; }
+.toggle-row { flex-wrap: nowrap; }

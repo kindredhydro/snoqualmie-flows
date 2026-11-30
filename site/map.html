@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gauge map | Snoqualmie River Basin flows</title>
 <link rel="stylesheet" href="assets/leaflet/leaflet.css?v=ec929f11">
-<link rel="stylesheet" href="assets/style.css?v=21115064">
+<link rel="stylesheet" href="assets/style.css?v=7e013bde">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M1 10c2-2 4 2 7 0s5-2 7 0v5H1z' fill='%23257de0'/></svg>">
 </head>
 <body>
@@ -22,11 +22,11 @@
     <div id="map" role="application" aria-label="Map of stream gauges"></div>
     <aside class="map-list" aria-label="Gauge list">
       <div class="map-legend">
-        <span><i class="dot usgs"></i> USGS gauge</span>
-        <span><i class="dot kc"></i> King County gauge</span>
-        <span><i class="sq"></i> Water temperature recorder</span>
-        <span><i class="basin-key"></i> Basin boundary</span>
-        <span><i class="basin-key sub"></i> Tributary subwatersheds</span>
+        <label class="toggle-row"><input type="checkbox" id="toggle-flow" checked> Stream flow gauges</label>
+        <div class="key-row"><span><i class="dot usgs"></i> USGS</span><span><i class="dot kc"></i> King County</span></div>
+        <label class="toggle-row"><input type="checkbox" id="toggle-temp" checked> <i class="sq"></i> Water temperature recorders</label>
+        <label class="toggle-row"><input type="checkbox" id="toggle-basin" checked> <i class="basin-key"></i> Basin boundary</label>
+        <label class="toggle-row"><input type="checkbox" id="toggle-sub" checked> <i class="basin-key sub"></i> Tributary subwatersheds</label>
       </div>
       <ol id="map-list"></ol>
     </aside>
@@ -40,5 +40,5 @@
   <span id="generated"></span>
 </footer>
 <script src="assets/leaflet/leaflet.js?v=5a640ff8"></script>
-<script src="assets/map.js?v=0c39da03"></script>
+<script src="assets/map.js?v=e1a27b70"></script>
 </body></html>

@@ -46,7 +46,7 @@ def nav(cfg, prefix, current=None):
         titems.append(f'<div class="nav-group"><span>{html.escape(grp)}</span>{links}</div>')
     return f"""<header class="site-header">
   <a class="brand" href="{prefix}index.html">{html.escape(cfg["basin"])} River Flows and Temperatures</a>
-  <div class="header-links"><a href="{prefix}index.html">Stream flow</a><a href="{prefix}temperature.html">Water temperature</a><a href="{prefix}map.html">Map</a>
+  <div class="header-links"><a href="{prefix}map.html">Map</a><a href="{prefix}index.html">Streamflow Summary</a><a href="{prefix}temperature.html">Water Temperature Summary</a>
   <details class="gauge-menu" name="navmenu"><summary>All Flow Gauges</summary><nav>{''.join(items)}</nav></details>
   <details class="gauge-menu" name="navmenu"><summary>All Temperature Gauges</summary><nav>{''.join(titems)}</nav></details></div>
 </header>

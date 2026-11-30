@@ -142,14 +142,27 @@ def gauge_page(cfg, g):
 """
 
 
+def bust_cache(html_text, site):
+    """Add ?v=<content hash> to local CSS/JS links so browsers pick up changes right away."""
+    import hashlib, re
+    def repl(m):
+        attr, path = m.group(1), m.group(2)
+        f = site / re.sub(r"^(\.\./)+", "", path)
+        if not f.exists():
+            return m.group(0)
+        h = hashlib.sha1(f.read_bytes()).hexdigest()[:8]
+        return f'{attr}="{path}?v={h}"'
+    return re.sub(r'(src|href)="((?:\.\./)?assets/[^"?]+\.(?:js|css))"', repl, html_text)
+
+
 def main():
     cfg = json.loads((ROOT / "gauges.json").read_text())
     site = ROOT / "site"
     (site / "gauges").mkdir(parents=True, exist_ok=True)
-    (site / "index.html").write_text(index_page(cfg))
-    (site / "map.html").write_text(map_page(cfg))
+    (site / "index.html").write_text(bust_cache(index_page(cfg), site))
+    (site / "map.html").write_text(bust_cache(map_page(cfg), site))
     for g in cfg["gauges"]:
-        (site / "gauges" / f"{g['slug']}.html").write_text(gauge_page(cfg, g))
+        (site / "gauges" / f"{g['slug']}.html").write_text(bust_cache(gauge_page(cfg, g), site))
     print(f"wrote index, map + {len(cfg['gauges'])} gauge pages")
 
 

@@ -14,7 +14,12 @@
   const hydro = L.tileLayer("https://basemap.nationalmap.gov/arcgis/rest/services/USGSHydroCached/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, opacity: 0.9, attribution: usgsAttr });
 
   const map = L.map("map", { layers: [bases["USGS topo"]], scrollWheelZoom: true }).setView([47.6, -121.8], 10);
-  L.control.layers(bases, { "Rivers and streams (USGS)": hydro }, { collapsed: true }).addTo(map);
+  const basin = L.geoJSON(null, {
+    style: { color: "#2b2b2b", weight: 2.5, opacity: 0.85, fillColor: "#257de0", fillOpacity: 0.05 },
+    interactive: false,
+  }).addTo(map);
+  L.control.layers(bases, { "Snoqualmie basin boundary": basin, "Rivers and streams (USGS)": hydro }, { collapsed: true }).addTo(map);
+  const basinLoaded = fetch("data/snoqualmie-basin.geojson").then((r) => r.json()).then((gj) => { basin.addData(gj); basin.bringToBack(); }).catch(() => {});
   L.control.scale({ imperial: true, metric: false }).addTo(map);
 
   fetch("data/index.json", { cache: "no-cache" }).then((r) => r.json()).then((idx) => {
@@ -52,7 +57,10 @@
       html += `<li data-slug="${g.slug}"><i class="dot ${isUsgs ? "usgs" : "kc"}"></i><span>${esc(g.short)}</span><span class="flow">${latest ? fmt(latest[1]) + " cfs" : ""}</span></li>`;
     }
     list.innerHTML = html;
-    if (bounds.length) map.fitBounds(bounds, { padding: [30, 30] });
+    basinLoaded.then(() => {
+      const b = basin.getLayers().length ? basin.getBounds() : L.latLngBounds(bounds);
+      map.fitBounds(b, { padding: [20, 20] });
+    });
 
     list.addEventListener("click", (e) => {
       const li = e.target.closest("li[data-slug]");

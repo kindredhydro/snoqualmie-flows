@@ -108,7 +108,7 @@ def temperature_index_page(cfg):
     return head("Snoqualmie River Basin Water Temperature Gauges", "") + nav(cfg, "") + """<main>
   <h1>Snoqualmie River Basin Water Temperature Gauges</h1>
   <p class="lede">Latest daily mean water temperature at each King County recorder, compared with the long-term median
-  for this month. Temperature recorders are downloaded in the field a few times a year, so many sites update in batches.</p>
+  for this month. Temperature recorders are downloaded in the field a few times a year, so many sites update in batches. The three gauges that update daily are 21A Griffin Creek, 22A Harris Creek, and 05A Cherry Creek.</p>
   <p class="map-link"><a href="map.html">Map Showing Locations of Each Gauge and the Basin Boundaries &rarr;</a></p>
   <p class="map-link"><a href="index.html">River Stream Flow Gauges &rarr;</a></p>
   <div id="cards" class="cards" data-kind="temp" data-src="data/temp/index.json" aria-live="polite"><p>Loading…</p></div>

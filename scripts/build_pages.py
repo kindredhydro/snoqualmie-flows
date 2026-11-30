@@ -36,7 +36,7 @@ def nav(cfg, prefix, current=None):
             for g in gs)
         items.append(f'<div class="nav-group"><span>{html.escape(grp)}</span>{links}</div>')
     return f"""<header class="site-header">
-  <a class="brand" href="{prefix}index.html">{html.escape(cfg["basin"])} flows</a>
+  <a class="brand" href="{prefix}index.html">{html.escape(cfg["basin"])} River Flows and Temperatures</a>
   <div class="header-links"><a href="{prefix}index.html">Stream flow</a><a href="{prefix}temperature.html">Water temperature</a><a href="{prefix}map.html">Map</a>
   <details class="gauge-menu"><summary>All gauges</summary><nav>{''.join(items)}</nav></details></div>
 </header>

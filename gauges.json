@@ -159,7 +159,9 @@
       "kc_gid": "340",
       "sheet": "05",
       "summary_key": "05A Cherry",
-      "group": "Lowland tributaries"
+      "group": "Lowland tributaries",
+      "lat": 47.7425972,
+      "lon": -121.9411638
     },
     {
       "slug": "griffin-creek",
@@ -170,7 +172,9 @@
       "kc_gid": "338",
       "sheet": "21A",
       "summary_key": "21A Griffin",
-      "group": "Lowland tributaries"
+      "group": "Lowland tributaries",
+      "lat": 47.6163166,
+      "lon": -121.9069861
     },
     {
       "slug": "harris-creek",
@@ -181,7 +185,9 @@
       "kc_gid": "339",
       "sheet": "22A",
       "summary_key": "22A Harris",
-      "group": "Lowland tributaries"
+      "group": "Lowland tributaries",
+      "lat": 47.6939038,
+      "lon": -121.9005036
     },
     {
       "slug": "patterson-creek",
@@ -194,7 +200,9 @@
       "summary_key": "48AN Patterson",
       "group": "Lowland tributaries",
       "note": "King County uploads flow data for this gauge periodically (it is downloaded from the gauge by hand), so the most recent values can lag by several months.",
-      "intermittent": true
+      "intermittent": true,
+      "lat": 47.5879,
+      "lon": -121.9535
     },
     {
       "slug": "clough-creek",
@@ -205,7 +213,9 @@
       "kc_gid": "1267",
       "sheet": "55A",
       "summary_key": "55A Clough Creek",
-      "group": "North Bend tributaries"
+      "group": "North Bend tributaries",
+      "lat": 47.47068,
+      "lon": -121.78572
     },
     {
       "slug": "ribary-creek",
@@ -218,7 +228,9 @@
       "summary_key": "55B Ribary Creek",
       "group": "North Bend tributaries",
       "note": "King County uploads flow data for this gauge periodically (it is downloaded from the gauge by hand), so the most recent values can lag by several months.",
-      "intermittent": true
+      "intermittent": true,
+      "lat": 47.48647,
+      "lon": -121.79569
     },
     {
       "slug": "gardiner-creek",
@@ -231,7 +243,9 @@
       "summary_key": "55C Gardiner Creek",
       "group": "North Bend tributaries",
       "note": "King County uploads flow data for this gauge periodically (it is downloaded from the gauge by hand), so the most recent values can lag by several months.",
-      "intermittent": true
+      "intermittent": true,
+      "lat": 47.48856,
+      "lon": -121.79948
     }
   ]
 }

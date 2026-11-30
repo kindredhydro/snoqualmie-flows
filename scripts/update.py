@@ -241,6 +241,7 @@ def build_site_data(cfg, today, status):
         index.append({
             "slug": g["slug"], "name": g["name"], "short": g["short"], "owner": g["owner"],
             "site_id": g["site_id"], "group": g["group"], "intermittent": g.get("intermittent", False),
+            "lat": g.get("lat"), "lon": g.get("lon"), "drainage_sq_mi": g.get("drainage_sq_mi"),
             "latest": latest, "avg7": round(sum(recent) / len(recent), 2) if recent else None,
             "month_median": median,
             "latest_month": next(([k, x["v"]] for k, x in sorted(monthly.items(), reverse=True) if not x.get("incomplete")), None),

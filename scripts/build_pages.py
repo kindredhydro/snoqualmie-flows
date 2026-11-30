@@ -37,7 +37,8 @@ def nav(cfg, prefix, current=None):
         items.append(f'<div class="nav-group"><span>{html.escape(grp)}</span>{links}</div>')
     return f"""<header class="site-header">
   <a class="brand" href="{prefix}index.html">{html.escape(cfg["basin"])} flows</a>
-  <details class="gauge-menu"><summary>All gauges</summary><nav>{''.join(items)}</nav></details>
+  <div class="header-links"><a href="{prefix}map.html">Map</a>
+  <details class="gauge-menu"><summary>All gauges</summary><nav>{''.join(items)}</nav></details></div>
 </header>
 """
 
@@ -60,6 +61,30 @@ def index_page(cfg):
   <div id="cards" class="cards" aria-live="polite"><p>Loading…</p></div>
 </main>
 """ + FOOT + """<script src="assets/home.js"></script>
+</body></html>
+"""
+
+
+def map_page(cfg):
+    return head(f"Gauge map | {cfg['basin']} flows", "").replace(
+        '<link rel="stylesheet" href="assets/style.css">',
+        '<link rel="stylesheet" href="assets/leaflet/leaflet.css">\n<link rel="stylesheet" href="assets/style.css">'
+    ) + nav(cfg, "") + """<main class="wide">
+  <h1>Gauge locations</h1>
+  <p class="lede">All stream gauges in the basin. Click a marker for the latest flow and a link to the gauge page.</p>
+  <div class="map-wrap">
+    <div id="map" role="application" aria-label="Map of stream gauges"></div>
+    <aside class="map-list" aria-label="Gauge list">
+      <div class="map-legend">
+        <span><i class="dot usgs"></i> USGS</span>
+        <span><i class="dot kc"></i> King County</span>
+      </div>
+      <ol id="map-list"></ol>
+    </aside>
+  </div>
+</main>
+""" + FOOT + """<script src="assets/leaflet/leaflet.js"></script>
+<script src="assets/map.js"></script>
 </body></html>
 """
 
@@ -121,9 +146,10 @@ def main():
     site = ROOT / "site"
     (site / "gauges").mkdir(parents=True, exist_ok=True)
     (site / "index.html").write_text(index_page(cfg))
+    (site / "map.html").write_text(map_page(cfg))
     for g in cfg["gauges"]:
         (site / "gauges" / f"{g['slug']}.html").write_text(gauge_page(cfg, g))
-    print(f"wrote index + {len(cfg['gauges'])} gauge pages")
+    print(f"wrote index, map + {len(cfg['gauges'])} gauge pages")
 
 
 if __name__ == "__main__":

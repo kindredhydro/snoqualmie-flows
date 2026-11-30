@@ -1,0 +1,80 @@
+(function () {
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const fmt = (v) => v == null ? "–" : v === 0 ? "0" : v >= 100 ? Math.round(v).toLocaleString() : v >= 10 ? v.toFixed(1) : v.toFixed(2);
+  const fmtDate = (d) => new Date(d + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+  const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  const usgsAttr = 'Basemap: <a href="https://www.usgs.gov/programs/national-geospatial-program/national-map">USGS The National Map</a>';
+  const bases = {
+    "USGS topo": L.tileLayer("https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, attribution: usgsAttr }),
+    "USGS imagery": L.tileLayer("https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryTopo/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, attribution: usgsAttr }),
+    "OpenStreetMap": L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }),
+  };
+  const hydro = L.tileLayer("https://basemap.nationalmap.gov/arcgis/rest/services/USGSHydroCached/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, opacity: 0.9, attribution: usgsAttr });
+
+  const map = L.map("map", { layers: [bases["USGS topo"]], scrollWheelZoom: true }).setView([47.6, -121.8], 10);
+  L.control.layers(bases, { "Rivers and streams (USGS)": hydro }, { collapsed: true }).addTo(map);
+  L.control.scale({ imperial: true, metric: false }).addTo(map);
+
+  fetch("data/index.json", { cache: "no-cache" }).then((r) => r.json()).then((idx) => {
+    const now = new Date();
+    const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+    const monthName = MONTHS[now.getMonth()];
+    const markers = {}, bounds = [];
+    const list = document.getElementById("map-list");
+    let html = "", group = null;
+
+    for (const g of idx.gauges) {
+      if (g.lat == null) continue;
+      const isUsgs = g.owner === "USGS";
+      const color = css(isUsgs ? "--series-1" : "--series-2");
+      const m = L.circleMarker([g.lat, g.lon], { radius: 8, color: "#ffffff", weight: 2, fillColor: color, fillOpacity: 1 }).addTo(map);
+
+      const latest = g.latest;
+      const mtd = (g.spark || []).filter((p) => p[0].startsWith(ym)).map((p) => p[1]);
+      const mtdMean = mtd.length ? mtd.reduce((a, b) => a + b, 0) / mtd.length : null;
+      const pct = mtdMean != null && g.month_median ? Math.round(mtdMean / g.month_median * 100) : null;
+      const value = latest
+        ? `${fmt(latest[1])} cfs <span class="meta">on ${fmtDate(latest[0])}</span>`
+        : g.latest_month ? `${fmt(g.latest_month[1])} cfs <span class="meta">${MONTHS[+g.latest_month[0].slice(5) - 1]} ${g.latest_month[0].slice(0, 4)} mean</span>` : "No recent data";
+      m.bindPopup(`<h3>${esc(g.name)}</h3>
+        <div class="meta">${esc(g.owner)} gauge ${esc(g.site_id)}${g.drainage_sq_mi ? ` · ${g.drainage_sq_mi} sq mi` : ""}</div>
+        <div class="val">${value}</div>
+        ${pct != null ? `<div>${monthName} so far: ${pct}% of median</div>` : ""}
+        ${g.intermittent ? `<div class="meta">Data uploaded periodically by King County</div>` : ""}
+        <div style="margin-top:6px"><a href="gauges/${g.slug}.html">Open gauge page &rarr;</a></div>`);
+      m.bindTooltip(esc(g.short), { direction: "top", offset: [0, -8] });
+      markers[g.slug] = m;
+      bounds.push([g.lat, g.lon]);
+
+      if (g.group !== group) { group = g.group; html += `<li class="grp">${esc(group)}</li>`; }
+      html += `<li data-slug="${g.slug}"><i class="dot ${isUsgs ? "usgs" : "kc"}"></i><span>${esc(g.short)}</span><span class="flow">${latest ? fmt(latest[1]) + " cfs" : ""}</span></li>`;
+    }
+    list.innerHTML = html;
+    if (bounds.length) map.fitBounds(bounds, { padding: [30, 30] });
+
+    list.addEventListener("click", (e) => {
+      const li = e.target.closest("li[data-slug]");
+      if (!li) return;
+      const m = markers[li.dataset.slug];
+      map.setView(m.getLatLng(), Math.max(map.getZoom(), 12));
+      m.openPopup();
+    });
+    list.addEventListener("mouseover", (e) => {
+      const li = e.target.closest("li[data-slug]");
+      if (li) markers[li.dataset.slug].openTooltip();
+    });
+    list.addEventListener("mouseout", (e) => {
+      const li = e.target.closest("li[data-slug]");
+      if (li) markers[li.dataset.slug].closeTooltip();
+    });
+    map.on("popupopen", (e) => {
+      for (const [slug, m] of Object.entries(markers)) {
+        const li = list.querySelector(`li[data-slug="${slug}"]`);
+        if (li) li.classList.toggle("active", m === e.popup._source);
+      }
+    });
+    document.getElementById("generated").textContent = ` Data refreshed ${new Date(idx.generated).toLocaleString()}.`;
+  });
+})();

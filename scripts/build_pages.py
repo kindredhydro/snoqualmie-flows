@@ -34,7 +34,8 @@ def combined_sites(cfg, grp):
     sites = [t for t in cfg.get("temperature_sites", []) if t["group"] == grp]
     if grp == "Raging River":
         sites = [t for t in sites if t["code"].startswith("RA_")]
-    return sites
+    # paired side-channel/bank recorders are left off the combined chart
+    return [t for t in sites if t["code"] not in ("MS_07A", "MS_04A")]
 
 
 def nav(cfg, prefix, current=None):

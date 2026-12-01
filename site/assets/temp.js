@@ -194,7 +194,7 @@
         ];
         opts.scales.x.ticks.callback = function (v) { const k = this.getLabelForValue(v); return k ? `${MON[+k.slice(5) - 1]} ${k.slice(2, 4)}` : ""; };
         opts.plugins.tooltip.callbacks.title = (items) => { const k = items[0].label; return `${MONTHS[+k.slice(5) - 1]} ${k.slice(0, 4)}${D.current_month_partial && k === D.current_month_partial.month ? " (month to date)" : ""}`; };
-        hint.textContent = "Monthly means from the workbook, replaced by King County daily data where a whole month is available.";
+        hint.textContent = Object.values(monthly).some((o) => o.src === "workbook") ? "Monthly means from the workbook, replaced by King County daily data where a whole month is available." : "Monthly means calculated from King County daily data. Months with fewer than 90% of days recorded are left out.";
       }
       if (mainChart) mainChart.destroy();
       mainChart = new Chart(document.getElementById("daily-chart"), { type: "line", data: { labels, datasets: ds }, options: opts, plugins: [crosshair] });

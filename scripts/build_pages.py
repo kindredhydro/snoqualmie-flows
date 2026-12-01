@@ -172,7 +172,7 @@ def temp_page(cfg, t):
 
   <details class="panel">
     <summary><h2>Monthly mean temperature table (°F)</h2></summary>
-    <p class="hint">Values from the temperature workbook, replaced by King County daily data where a full month is available. <a id="csv-link" download>Download daily values (CSV)</a></p>
+    <p class="hint">{"Values from the temperature workbook, replaced by King County daily data where a full month is available." if not t.get("added") else "Calculated from King County daily data; months with fewer than 90% of days recorded are shown in grey italics."} <a id="csv-link" download>Download daily values (CSV)</a></p>
     <div class="table-wrap"><table id="monthly-table"></table></div>
   </details>
 

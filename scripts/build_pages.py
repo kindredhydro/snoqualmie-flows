@@ -25,6 +25,19 @@ def head(title, prefix):
 """
 
 
+COMBINED = {"Middle Fork": "middle-fork", "North Fork": "north-fork", "South Fork": "south-fork",
+            "Mainstem": "mainstem", "Raging River": "raging-river"}
+
+
+def combined_sites(cfg, grp):
+    """Temperature sites on the river itself for a combined page (Raging River: RA_ sites only)."""
+    sites = [t for t in cfg.get("temperature_sites", []) if t["group"] == grp]
+    if grp == "Raging River":
+        sites = [t for t in sites if t["code"].startswith("RA_")]
+    # paired side-channel/bank recorders are left off the combined chart
+    return [t for t in sites if t["code"] not in ("MS_07A", "MS_04A")]
+
+
 def nav(cfg, prefix, current=None):
     groups = {}
     for g in cfg["gauges"]:
@@ -43,12 +56,14 @@ def nav(cfg, prefix, current=None):
         links = "".join(
             f'<a href="{prefix}temperature/{t["slug"]}.html"{" aria-current=page" if t["slug"] == current else ""}>{html.escape(t["short"])}</a>'
             for t in ts)
-        titems.append(f'<div class="nav-group"><span>{html.escape(grp)}</span>{links}</div>')
+        comb = (f' <a class="combined-link" href="{prefix}temperature/combined-{COMBINED[grp]}.html"'
+                f'{" aria-current=page" if current == "combined-" + COMBINED[grp] else ""}>Combined Data</a>') if grp in COMBINED else ""
+        titems.append(f'<div class="nav-group"><span>{html.escape(grp)}{comb}</span>{links}</div>')
     return f"""<header class="site-header">
   <a class="brand" href="{prefix}index.html">{html.escape(cfg["basin"])} River Flows and Temperatures</a>
   <div class="header-links"><a href="{prefix}index.html">Map</a><a href="{prefix}streamflow.html">Streamflow Summary</a><a href="{prefix}temperature.html">Water Temperature Summary</a>
   <details class="gauge-menu" name="navmenu"><summary>All Flow Gauges</summary><nav>{''.join(items)}</nav></details>
-  <details class="gauge-menu" name="navmenu"><summary>All Temperature Gauges</summary><nav>{''.join(titems)}</nav></details></div>
+  <details class="gauge-menu" name="navmenu"><summary>All Temperature Gauges</summary><nav class="wide-menu">{''.join(titems)}</nav></details></div>
 </header>
 """
 
@@ -98,7 +113,8 @@ def map_page(cfg):
     <aside class="map-list" aria-label="Gauge list">
       <div class="map-legend">
         <label class="toggle-row"><input type="checkbox" id="toggle-flow" checked> Stream flow gauges</label>
-        <div class="key-row"><span><i class="dot usgs"></i> USGS</span><span><i class="dot kc"></i> King County</span></div>
+        <div class="key-row"><span><i class="dot usgs"></i> USGS gauge</span><span><i class="dot kc"></i> King County gauge</span></div>
+        <div class="key-row"><span><i class="dot combo"></i> King County flow and temperature</span></div>
         <label class="toggle-row"><input type="checkbox" id="toggle-temp" checked> <i class="sq"></i> Water temperature recorders</label>
         <label class="toggle-row"><input type="checkbox" id="toggle-basin" checked> <i class="basin-key"></i> Basin boundary</label>
         <label class="toggle-row"><input type="checkbox" id="toggle-sub" checked> <i class="basin-key sub"></i> Tributary subwatersheds</label>
@@ -120,9 +136,46 @@ def temperature_index_page(cfg):
   for this month. Temperature recorders are downloaded in the field a few times a year, so many sites update in batches. The three gauges that update daily are 21A Griffin Creek, 22A Harris Creek, and 05A Cherry Creek.</p>
   <p class="map-link"><a href="index.html">Map Showing Locations of Each Gauge and the Basin Boundaries &rarr;</a></p>
   <p class="map-link"><a href="streamflow.html">River Stream Flow Gauges &rarr;</a></p>
-  <div id="cards" class="cards" data-kind="temp" data-src="data/temp/index.json" aria-live="polite"><p>Loading…</p></div>
+  <div id="cards" class="cards" data-kind="temp" data-src="data/temp/index.json" data-combined='""" + html.escape(json.dumps(COMBINED)) + """' aria-live="polite"><p>Loading…</p></div>
 </main>
 """ + FOOT_TEMP + """<script src="assets/home.js"></script>
+</body></html>
+"""
+
+
+def combined_page(cfg, grp):
+    slug = COMBINED[grp]
+    sites = [{"slug": t["slug"], "code": t["code"], "short": t["short"]} for t in combined_sites(cfg, grp)]
+    names = ", ".join(t["code"] for t in sites)
+    return head(f"{grp} combined water temperature | {cfg['basin']}", "../") + nav(cfg, "../", "combined-" + slug) + f"""<main id="combined" data-sites='{html.escape(json.dumps(sites))}'>
+  <p class="crumb"><a href="../temperature.html">All temperature gauges</a> / {html.escape(grp)}</p>
+  <h1>{html.escape(grp)}: combined water temperature</h1>
+  <p class="lede">Daily or monthly mean water temperature at every King County recorder on the {html.escape(grp)}, listed upstream to downstream ({html.escape(names)}). Click a name in the legend to hide or show that recorder.</p>
+  <p id="error" class="note warn" hidden></p>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Water temperature</h2>
+      <div class="controls">
+        <span role="group" aria-label="Values"><button data-view="daily" aria-pressed="true">Daily mean</button><button data-view="monthly">Monthly mean</button></span>
+        <span role="group" aria-label="Time range"><button data-range="31">1 month</button><button data-range="365" aria-pressed="true">1 year</button><button data-range="1095">3 years</button><button data-range="all">All</button><button data-range="custom">Pick dates</button></span>
+      </div>
+    </div>
+    <div class="controls custom-range" id="custom-range" hidden>
+      <label>Start <input type="date" id="range-from"></label>
+      <label>End <input type="date" id="range-to"></label>
+    </div>
+    <div class="chart-box tall"><canvas id="combined-chart" aria-label="Combined water temperature chart for the {html.escape(grp)}"></canvas></div>
+    <p class="hint" id="combined-hint"></p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Recorders</h2></div>
+    <div class="table-wrap"><table id="site-table"></table></div>
+  </section>
+</main>
+""" + FOOT_TEMP + f"""<script src="{CHART_JS}"></script>
+<script src="../assets/combined.js"></script>
 </body></html>
 """
 
@@ -142,8 +195,12 @@ def temp_page(cfg, t):
       <h2>Water temperature</h2>
       <div class="controls">
         <span role="group" aria-label="Values"><button data-view="daily" aria-pressed="true">Daily mean</button><button data-view="monthly">Monthly mean</button></span>
-        <span role="group" aria-label="Time range"><button data-range="365" aria-pressed="true">1 year</button><button data-range="1095">3 years</button><button data-range="all">All</button></span>
+        <span role="group" aria-label="Time range"><button data-range="31">1 month</button><button data-range="365" aria-pressed="true">1 year</button><button data-range="1095">3 years</button><button data-range="all">All</button><button data-range="custom">Pick dates</button></span>
       </div>
+    </div>
+    <div class="controls custom-range" id="custom-range" hidden>
+      <label>Start <input type="date" id="range-from"></label>
+      <label>End <input type="date" id="range-to"></label>
     </div>
     <div class="chart-box"><canvas id="daily-chart" aria-label="Water temperature chart"></canvas></div>
     <p class="hint" id="daily-hint"></p>
@@ -151,7 +208,7 @@ def temp_page(cfg, t):
 
   <section class="panel">
     <div class="panel-head"><h2>Seasonal pattern: monthly mean temperature</h2>
-      <div class="controls"><label>Compare year <select id="year-pick"></select></label></div></div>
+      <div class="controls"><label>Year <select id="year-pick"></select></label></div></div>
     <div class="chart-box"><canvas id="monthly-chart" aria-label="Monthly mean temperature by month chart"></canvas></div>
   </section>
 
@@ -168,8 +225,15 @@ def temp_page(cfg, t):
 
   <details class="panel">
     <summary><h2>Monthly mean temperature table (°F)</h2></summary>
-    <p class="hint">Values from the temperature workbook, replaced by King County daily data where a full month is available. <a id="csv-link" download>Download daily values (CSV)</a></p>
+    <p class="hint">{"Values from the temperature workbook, replaced by King County daily data where a full month is available." if not t.get("added") else "Calculated from King County daily data; months with fewer than 90% of days recorded are shown in grey italics."} <a id="csv-link" download>Download daily values (CSV)</a></p>
     <div class="table-wrap"><table id="monthly-table"></table></div>
+  </details>
+
+  <details class="panel" id="daily-table-panel">
+    <summary><h2>Daily mean temperature table (°F)</h2></summary>
+    <div class="panel-head"><p class="hint">Daily mean water temperature for one year, by day of month. Provisional values are shown in grey italics. <a id="csv-link-2" download>Download all daily values (CSV)</a></p>
+      <div class="controls"><label>Year <select id="daily-year"></select></label></div></div>
+    <div class="table-wrap"><table id="daily-table" class="daily-table"></table></div>
   </details>
 </main>
 """ + FOOT_TEMP + f"""<script src="{CHART_JS}"></script>
@@ -257,6 +321,9 @@ def main():
     (site / "temperature").mkdir(exist_ok=True)
     for t in cfg.get("temperature_sites", []):
         (site / "temperature" / f"{t['slug']}.html").write_text(bust_cache(temp_page(cfg, t), site))
+    for grp in COMBINED:
+        if combined_sites(cfg, grp):
+            (site / "temperature" / f"combined-{COMBINED[grp]}.html").write_text(bust_cache(combined_page(cfg, grp), site))
     for g in cfg["gauges"]:
         (site / "gauges" / f"{g['slug']}.html").write_text(bust_cache(gauge_page(cfg, g), site))
     print(f"wrote index, map + {len(cfg['gauges'])} gauge pages")

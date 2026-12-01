@@ -1,0 +1,44 @@
+name: Preview data (preview branch only)
+
+# Downloads daily data for gauges that have no data file yet, on the preview
+# branch only. Does not publish anything to the live site.
+on:
+  push:
+    branches: [preview]
+    paths: ["gauges.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-new:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Download data for new gauges
+        run: |
+          NEW=$(python - <<'PY'
+          import json, pathlib
+          c = json.loads(pathlib.Path("gauges.json").read_text())
+          miss = [g["slug"] for g in c["gauges"] if not pathlib.Path(f"data/daily/{g['slug']}.csv").exists()]
+          miss += [g["slug"] for g in c.get("temperature_sites", []) if not pathlib.Path(f"data/daily/temp/{g['slug']}.csv").exists()]
+          print(" ".join(miss))
+          PY
+          )
+          echo "new gauges: $NEW"
+          if [ -n "$NEW" ]; then python scripts/update.py --only $NEW; else python scripts/update.py --offline; fi
+      - run: python scripts/build_pages.py
+      - name: Commit to preview branch
+        run: |
+          git config user.name "flow-update-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data site
+          git diff --cached --quiet || git commit -m "Preview: download data for new gauges"
+          git pull --rebase --autostash origin preview
+          git push origin HEAD:preview

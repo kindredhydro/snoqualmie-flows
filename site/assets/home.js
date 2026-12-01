@@ -21,13 +21,19 @@
       <path d="${d}" fill="none" stroke="var(--series-1)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;
   }
 
+  let COMBINED = {};
+  try { COMBINED = JSON.parse(cards.dataset.combined || "{}"); } catch (e) { /* no combined pages */ }
   fetch(cards.dataset.src || "data/index.json", { cache: "no-cache" }).then((r) => r.json()).then((idx) => {
     const now = new Date();
     const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
     const monthName = MONTHS[now.getMonth()];
     let html = "", group = null;
     for (const g of idx.gauges) {
-      if (g.group !== group) { group = g.group; html += `<h2 class="group-title">${esc(group)}</h2>`; }
+      if (g.group !== group) {
+        group = g.group;
+        const cs = COMBINED[group];
+        html += `<h2 class="group-title">${esc(group)}${cs ? ` <a class="combined-link" href="temperature/combined-${cs}.html">Combined Data</a>` : ""}</h2>`;
+      }
       const mtd = (g.spark || []).filter((p) => p[0].startsWith(ym)).map((p) => p[1]);
       const mtdMean = mtd.length ? mtd.reduce((a, b) => a + b, 0) / mtd.length : null;
       const pct = mtdMean != null && g.month_median ? Math.round(mtdMean / g.month_median * 100) : null;

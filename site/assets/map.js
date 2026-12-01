@@ -31,6 +31,9 @@
   }).addTo(map);
   const flowLayer = L.layerGroup().addTo(map);
   const tempLayer = L.layerGroup().addTo(map);
+  // King County sites that record both flow and temperature: one half-orange, half-green circle
+  const comboLayer = L.layerGroup().addTo(map);
+  const comboIcon = L.divIcon({ className: "combo-marker", iconSize: [18, 18], iconAnchor: [9, 9], popupAnchor: [0, -9], tooltipAnchor: [0, -9] });
   const tempIcon = L.divIcon({ className: "temp-marker", iconSize: [14, 14], iconAnchor: [7, 7], popupAnchor: [0, -8], tooltipAnchor: [0, -8] });
   L.control.layers(bases, {
     "Snoqualmie basin boundary": basin,
@@ -54,6 +57,9 @@
     const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
     const monthName = MONTHS[now.getMonth()];
     const markers = {}, bounds = [];
+    const tempByFlow = {};
+    for (const t of tidx.gauges) if (t.flow_slug) tempByFlow[t.flow_slug] = t;
+    const comboSlugs = new Set();
     const list = document.getElementById("map-list");
     let html = "", group = null;
 
@@ -61,7 +67,11 @@
       if (g.lat == null) continue;
       const isUsgs = g.owner === "USGS";
       const color = css(isUsgs ? "--series-1" : "--series-2");
-      const m = L.circleMarker([g.lat, g.lon], { radius: 8, color: "#ffffff", weight: 2, fillColor: color, fillOpacity: 1 }).addTo(flowLayer);
+      const tw = !isUsgs ? tempByFlow[g.slug] : null;
+      const m = tw
+        ? L.marker([g.lat, g.lon], { icon: comboIcon, keyboard: true, title: g.short }).addTo(comboLayer)
+        : L.circleMarker([g.lat, g.lon], { radius: 8, color: "#ffffff", weight: 2, fillColor: color, fillOpacity: 1 }).addTo(flowLayer);
+      if (tw) { comboSlugs.add(g.slug); comboSlugs.add(tw.slug); markers[tw.slug] = m; }
 
       const latest = g.latest;
       const mtd = (g.spark || []).filter((p) => p[0].startsWith(ym)).map((p) => p[1]);
@@ -74,19 +84,24 @@
         <div class="meta">${esc(g.owner)} gauge ${esc(g.site_id)}${g.drainage_sq_mi ? ` · ${g.drainage_sq_mi} sq mi` : ""}</div>
         <div class="val">${value}</div>
         ${pct != null ? `<div>${monthName} so far: ${pct}% of median</div>` : ""}
+        ${tw ? `<div class="val">${tw.latest ? `${tw.latest[1].toFixed(1)} °F <span class="meta">water temperature, ${fmtDate(tw.latest[0])}</span>` : "No recent temperature data"}</div>` : ""}
         ${g.intermittent ? `<div class="meta">Data uploaded periodically by King County</div>` : ""}
-        <div style="margin-top:6px"><a href="gauges/${g.slug}.html">Open gauge page &rarr;</a></div>`);
+        <div style="margin-top:6px"><a href="gauges/${g.slug}.html">Open flow page &rarr;</a>${tw ? ` · <a href="temperature/${tw.slug}.html">Temperature page &rarr;</a>` : ""}</div>`);
       m.bindTooltip(esc(g.short), { direction: "top", offset: [0, -8] });
       markers[g.slug] = m;
       bounds.push([g.lat, g.lon]);
 
       if (g.group !== group) { group = g.group; html += `<li class="grp">${esc(group)}</li>`; }
-      html += `<li data-slug="${g.slug}"><i class="dot ${isUsgs ? "usgs" : "kc"}"></i><span>${esc(g.short)}</span><span class="flow">${latest ? fmt(latest[1]) + " cfs" : ""}</span></li>`;
+      html += `<li data-slug="${g.slug}"><i class="dot ${isUsgs ? "usgs" : tw ? "combo" : "kc"}"></i><span>${esc(g.short)}</span><span class="flow">${latest ? fmt(latest[1]) + " cfs" : ""}</span></li>`;
     }
     // ---- water temperature recorders (King County)
     html += `<li class="grp">Water temperature</li>`;
     for (const t of tidx.gauges) {
       if (t.lat == null) continue;
+      if (comboSlugs.has(t.slug)) {   // shown on the combined flow + temperature marker
+        html += `<li data-slug="${t.slug}"><i class="dot combo"></i><span>${esc(t.short)}</span><span class="flow">${t.latest ? t.latest[1].toFixed(1) + " °F" : ""}</span></li>`;
+        continue;
+      }
       const m = L.marker([t.lat, t.lon], { icon: tempIcon, keyboard: true, title: t.short }).addTo(tempLayer);
       const latest = t.latest;
       const value = latest
@@ -113,8 +128,9 @@
       if (!li) return;
       const m = markers[li.dataset.slug];
       // if the site's layer is switched off, turn it back on so the marker can be shown
-      const layer = li.dataset.slug.endsWith("-temp") ? tempLayer : flowLayer;
-      if (!map.hasLayer(layer)) map.addLayer(layer);
+      const layer = comboSlugs.has(li.dataset.slug) ? null : li.dataset.slug.endsWith("-temp") ? tempLayer : flowLayer;
+      if (layer && !map.hasLayer(layer)) map.addLayer(layer);
+      if (!layer && !map.hasLayer(flowLayer) && !map.hasLayer(tempLayer)) map.addLayer(li.dataset.slug.endsWith("-temp") ? tempLayer : flowLayer);
       map.setView(m.getLatLng(), Math.max(map.getZoom(), 12));
       m.openPopup();
     });
@@ -132,6 +148,7 @@
         if (li) li.classList.toggle("active", m === e.popup._source);
       }
     });
+    window.__comboSlugs = comboSlugs; sync();
     document.getElementById("generated").textContent = ` Data refreshed ${new Date(idx.generated).toLocaleString()}.`;
   });
   // legend checkboxes switch the flow and temperature markers on and off,
@@ -142,15 +159,20 @@
     if (!box) continue;
     box.addEventListener("change", () => { box.checked ? map.addLayer(layer) : map.removeLayer(layer); });
   }
-  const sync = () => {
+  function sync() {
+    // the combined markers show whenever either flow gauges or temperature recorders are on
+    const either = map.hasLayer(flowLayer) || map.hasLayer(tempLayer);
+    if (either && !map.hasLayer(comboLayer)) map.addLayer(comboLayer);
+    if (!either && map.hasLayer(comboLayer)) map.removeLayer(comboLayer);
+    const combos = window.__comboSlugs || new Set();
     for (const [id, layer] of Object.entries(toggles)) {
       const box = document.getElementById(id);
       if (box) box.checked = map.hasLayer(layer);
       document.querySelectorAll(`#map-list li[data-slug]`).forEach((li) => {
         const isTemp = li.dataset.slug.endsWith("-temp");
-        li.classList.toggle("off", !map.hasLayer(isTemp ? tempLayer : flowLayer));
+        li.classList.toggle("off", combos.has(li.dataset.slug) ? !either : !map.hasLayer(isTemp ? tempLayer : flowLayer));
       });
     }
-  };
+  }
   map.on("overlayadd overlayremove layeradd layerremove", sync);
 })();

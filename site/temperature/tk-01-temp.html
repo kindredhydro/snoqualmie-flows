@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TK_01 Tokul Creek water temperature | Snoqualmie River Basin</title>
-<link rel="stylesheet" href="../assets/style.css?v=ef607e1e">
+<link rel="stylesheet" href="../assets/style.css?v=e8eca8fb">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M1 10c2-2 4 2 7 0s5-2 7 0v5H1z' fill='%23257de0'/></svg>">
 </head>
 <body>
@@ -28,8 +28,12 @@
       <h2>Water temperature</h2>
       <div class="controls">
         <span role="group" aria-label="Values"><button data-view="daily" aria-pressed="true">Daily mean</button><button data-view="monthly">Monthly mean</button></span>
-        <span role="group" aria-label="Time range"><button data-range="365" aria-pressed="true">1 year</button><button data-range="1095">3 years</button><button data-range="all">All</button></span>
+        <span role="group" aria-label="Time range"><button data-range="31">1 month</button><button data-range="365" aria-pressed="true">1 year</button><button data-range="1095">3 years</button><button data-range="all">All</button><button data-range="custom">Pick dates</button></span>
       </div>
+    </div>
+    <div class="controls custom-range" id="custom-range" hidden>
+      <label>Start <input type="date" id="range-from"></label>
+      <label>End <input type="date" id="range-to"></label>
     </div>
     <div class="chart-box"><canvas id="daily-chart" aria-label="Water temperature chart"></canvas></div>
     <p class="hint" id="daily-hint"></p>
@@ -72,5 +76,5 @@
   <span id="generated"></span>
 </footer>
 <script src="../assets/chart.umd.js?v=38a8885b"></script>
-<script src="../assets/temp.js?v=16053839"></script>
+<script src="../assets/temp.js?v=375af946"></script>
 </body></html>

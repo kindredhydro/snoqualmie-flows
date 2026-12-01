@@ -142,8 +142,12 @@ def temp_page(cfg, t):
       <h2>Water temperature</h2>
       <div class="controls">
         <span role="group" aria-label="Values"><button data-view="daily" aria-pressed="true">Daily mean</button><button data-view="monthly">Monthly mean</button></span>
-        <span role="group" aria-label="Time range"><button data-range="365" aria-pressed="true">1 year</button><button data-range="1095">3 years</button><button data-range="all">All</button></span>
+        <span role="group" aria-label="Time range"><button data-range="31">1 month</button><button data-range="365" aria-pressed="true">1 year</button><button data-range="1095">3 years</button><button data-range="all">All</button><button data-range="custom">Pick dates</button></span>
       </div>
+    </div>
+    <div class="controls custom-range" id="custom-range" hidden>
+      <label>Start <input type="date" id="range-from"></label>
+      <label>End <input type="date" id="range-to"></label>
     </div>
     <div class="chart-box"><canvas id="daily-chart" aria-label="Water temperature chart"></canvas></div>
     <p class="hint" id="daily-hint"></p>

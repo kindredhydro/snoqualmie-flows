@@ -11,11 +11,12 @@
   const fmtDate = (d) => new Date(d + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
   const median = (a) => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
   // insert empty days so periods with no data show as gaps on the chart
-  const fillDays = (rows) => {
-    if (rows.length < 2) return rows;
+  const fillDays = (rows, start, end) => {
+    start = start || (rows[0] && rows[0][0]); end = end || (rows.length && rows[rows.length - 1][0]);
+    if (!start || !end) return rows;
     const out = [], have = new Map(rows.map((r) => [r[0], r]));
-    const d = new Date(rows[0][0] + "T12:00:00Z"), end = rows[rows.length - 1][0];
-    for (let k = rows[0][0]; k <= end; d.setUTCDate(d.getUTCDate() + 1), k = d.toISOString().slice(0, 10)) out.push(have.get(k) || [k, null, ""]);
+    const d = new Date(start + "T12:00:00Z");
+    for (let k = start; k <= end; d.setUTCDate(d.getUTCDate() + 1), k = d.toISOString().slice(0, 10)) out.push(have.get(k) || [k, null, ""]);
     return out;
   };
   const mean = (a) => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
@@ -117,17 +118,34 @@
     let view = "daily", range = "365", mainChart;
     const monthlySeries = Object.entries(monthly).filter(([, o]) => !o.incomplete).map(([k, o]) => [k, o.v]);
     if (D.current_month_partial) monthlySeries.push([D.current_month_partial.month, D.current_month_partial.v]);
+    // custom date range: defaults to the last year on file
+    const fromIn = document.getElementById("range-from"), toIn = document.getElementById("range-to");
+    if (daily.length) {
+      const y0 = new Date(latest[0] + "T12:00:00"); y0.setFullYear(y0.getFullYear() - 1);
+      fromIn.value = y0.toISOString().slice(0, 10); toIn.value = latest[0];
+      fromIn.min = toIn.min = daily[0][0]; fromIn.max = toIn.max = latest[0];
+    }
+    function customDates() {
+      let f = fromIn.value || (daily[0] && daily[0][0]) || "1900-01-01", t = toIn.value || (latest && latest[0]) || "2999-12-31";
+      if (f > t) [f, t] = [t, f];
+      return [f, t];
+    }
     function drawMain() {
       const hint = document.getElementById("daily-hint");
       const opts = baseOptions(`Water temperature (${UNIT})`);
       let labels, ds;
       if (view === "daily") {
         let rows = daily;
-        if (range !== "all" && daily.length) {
-          const cut = new Date(latest[0] + "T12:00:00"); cut.setDate(cut.getDate() - (+range));
-          const c = cut.toISOString().slice(0, 10); rows = daily.filter((r) => r[0] > c);
+        if (range === "custom") {
+          const [f, t] = customDates();
+          rows = fillDays(daily.filter((r) => r[0] >= f && r[0] <= t), f, t);
+        } else {
+          if (range !== "all" && daily.length) {
+            const cut = new Date(latest[0] + "T12:00:00"); cut.setDate(cut.getDate() - (+range));
+            const c = cut.toISOString().slice(0, 10); rows = daily.filter((r) => r[0] > c);
+          }
+          rows = fillDays(rows);
         }
-        rows = fillDays(rows);
         labels = rows.map((r) => r[0]);
         ds = [
           { label: "Daily mean temperature", data: rows.map((r) => r[1]), borderColor: css("--series-1"), backgroundColor: css("--series-1"), borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, order: 0 },
@@ -141,7 +159,10 @@
           : "No daily values on file yet. They are downloaded by the daily update job.";
       } else {
         let rows = monthlySeries;
-        if (range !== "all" && rows.length) {
+        if (range === "custom") {
+          const [f, t] = customDates();
+          rows = rows.filter((r) => r[0] >= f.slice(0, 7) && r[0] <= t.slice(0, 7));
+        } else if (range !== "all" && rows.length) {
           const [ly, lm] = rows[rows.length - 1][0].split("-").map(Number);
           const back = Math.round(+range / 30.4) - 1, t = ly * 12 + (lm - 1) - back;
           const cut = `${Math.floor(t / 12)}-${String(t % 12 + 1).padStart(2, "0")}`;
@@ -175,8 +196,11 @@
     document.querySelectorAll("[data-range]").forEach((b) => b.addEventListener("click", () => {
       range = b.dataset.range;
       document.querySelectorAll("[data-range]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      document.getElementById("custom-range").hidden = range !== "custom";
       drawMain();
     }));
+    fromIn.addEventListener("change", drawMain);
+    toIn.addEventListener("change", drawMain);
     if (!daily.length) { view = "monthly"; document.querySelectorAll("[data-view]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.view === "monthly"))); }
     drawMain();
 

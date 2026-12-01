@@ -10,6 +10,14 @@
   const sgn = (v) => v == null || isNaN(v) ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v).toFixed(1);
   const fmtDate = (d) => new Date(d + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
   const median = (a) => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+  // insert empty days so periods with no data show as gaps on the chart
+  const fillDays = (rows) => {
+    if (rows.length < 2) return rows;
+    const out = [], have = new Map(rows.map((r) => [r[0], r]));
+    const d = new Date(rows[0][0] + "T12:00:00Z"), end = rows[rows.length - 1][0];
+    for (let k = rows[0][0]; k <= end; d.setUTCDate(d.getUTCDate() + 1), k = d.toISOString().slice(0, 10)) out.push(have.get(k) || [k, null, ""]);
+    return out;
+  };
   const mean = (a) => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const FLAG = { A: "", P: "provisional", E: "estimated", W: "warning" };
@@ -119,6 +127,7 @@
           const cut = new Date(latest[0] + "T12:00:00"); cut.setDate(cut.getDate() - (+range));
           const c = cut.toISOString().slice(0, 10); rows = daily.filter((r) => r[0] > c);
         }
+        rows = fillDays(rows);
         labels = rows.map((r) => r[0]);
         ds = [
           { label: "Daily mean temperature", data: rows.map((r) => r[1]), borderColor: css("--series-1"), backgroundColor: css("--series-1"), borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, order: 0 },

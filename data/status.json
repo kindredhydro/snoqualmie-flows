@@ -41,6 +41,12 @@
   "rows_fetched": 454,
   "updated": "2026-12-01T10:27-08:00"
  },
+ "amslk-temp": {
+  "error": null,
+  "last_date": "2026-08-21",
+  "rows_fetched": 2468,
+  "updated": "2026-12-01T10:43-08:00"
+ },
  "ca-01-temp": {
   "error": null,
   "last_date": "2026-10-20",
@@ -94,6 +100,12 @@
   "last_date": "2026-10-21",
   "rows_fetched": 176,
   "updated": "2026-12-01T10:27-08:00"
+ },
+ "joylk-temp": {
+  "error": null,
+  "last_date": "2026-08-21",
+  "rows_fetched": 2431,
+  "updated": "2026-12-01T10:43-08:00"
  },
  "lc-01-temp": {
   "error": null,
@@ -154,6 +166,18 @@
   "last_date": "2026-11-30",
   "rows_fetched": 61,
   "updated": "2026-12-01T08:28-08:00"
+ },
+ "mrclk-temp": {
+  "error": null,
+  "last_date": "2025-07-23",
+  "rows_fetched": 2472,
+  "updated": "2026-12-01T10:43-08:00"
+ },
+ "mrglk-temp": {
+  "error": null,
+  "last_date": "2026-08-21",
+  "rows_fetched": 2475,
+  "updated": "2026-12-01T10:43-08:00"
  },
  "ms-01-temp": {
   "error": null,

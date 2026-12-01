@@ -25,6 +25,18 @@ def head(title, prefix):
 """
 
 
+COMBINED = {"Middle Fork": "middle-fork", "North Fork": "north-fork", "South Fork": "south-fork",
+            "Mainstem": "mainstem", "Raging River": "raging-river"}
+
+
+def combined_sites(cfg, grp):
+    """Temperature sites on the river itself for a combined page (Raging River: RA_ sites only)."""
+    sites = [t for t in cfg.get("temperature_sites", []) if t["group"] == grp]
+    if grp == "Raging River":
+        sites = [t for t in sites if t["code"].startswith("RA_")]
+    return sites
+
+
 def nav(cfg, prefix, current=None):
     groups = {}
     for g in cfg["gauges"]:
@@ -43,7 +55,9 @@ def nav(cfg, prefix, current=None):
         links = "".join(
             f'<a href="{prefix}temperature/{t["slug"]}.html"{" aria-current=page" if t["slug"] == current else ""}>{html.escape(t["short"])}</a>'
             for t in ts)
-        titems.append(f'<div class="nav-group"><span>{html.escape(grp)}</span>{links}</div>')
+        comb = (f' <a class="combined-link" href="{prefix}temperature/combined-{COMBINED[grp]}.html"'
+                f'{" aria-current=page" if current == "combined-" + COMBINED[grp] else ""}>Combined Data</a>') if grp in COMBINED else ""
+        titems.append(f'<div class="nav-group"><span>{html.escape(grp)}{comb}</span>{links}</div>')
     return f"""<header class="site-header">
   <a class="brand" href="{prefix}index.html">{html.escape(cfg["basin"])} River Flows and Temperatures</a>
   <div class="header-links"><a href="{prefix}index.html">Map</a><a href="{prefix}streamflow.html">Streamflow Summary</a><a href="{prefix}temperature.html">Water Temperature Summary</a>
@@ -121,9 +135,46 @@ def temperature_index_page(cfg):
   for this month. Temperature recorders are downloaded in the field a few times a year, so many sites update in batches. The three gauges that update daily are 21A Griffin Creek, 22A Harris Creek, and 05A Cherry Creek.</p>
   <p class="map-link"><a href="index.html">Map Showing Locations of Each Gauge and the Basin Boundaries &rarr;</a></p>
   <p class="map-link"><a href="streamflow.html">River Stream Flow Gauges &rarr;</a></p>
-  <div id="cards" class="cards" data-kind="temp" data-src="data/temp/index.json" aria-live="polite"><p>Loading…</p></div>
+  <div id="cards" class="cards" data-kind="temp" data-src="data/temp/index.json" data-combined='""" + html.escape(json.dumps(COMBINED)) + """' aria-live="polite"><p>Loading…</p></div>
 </main>
 """ + FOOT_TEMP + """<script src="assets/home.js"></script>
+</body></html>
+"""
+
+
+def combined_page(cfg, grp):
+    slug = COMBINED[grp]
+    sites = [{"slug": t["slug"], "code": t["code"], "short": t["short"]} for t in combined_sites(cfg, grp)]
+    names = ", ".join(t["code"] for t in sites)
+    return head(f"{grp} combined water temperature | {cfg['basin']}", "../") + nav(cfg, "../", "combined-" + slug) + f"""<main id="combined" data-sites='{html.escape(json.dumps(sites))}'>
+  <p class="crumb"><a href="../temperature.html">All temperature gauges</a> / {html.escape(grp)}</p>
+  <h1>{html.escape(grp)}: combined water temperature</h1>
+  <p class="lede">Daily or monthly mean water temperature at every King County recorder on the {html.escape(grp)}, listed upstream to downstream ({html.escape(names)}). Click a name in the legend to hide or show that recorder.</p>
+  <p id="error" class="note warn" hidden></p>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Water temperature</h2>
+      <div class="controls">
+        <span role="group" aria-label="Values"><button data-view="daily" aria-pressed="true">Daily mean</button><button data-view="monthly">Monthly mean</button></span>
+        <span role="group" aria-label="Time range"><button data-range="31">1 month</button><button data-range="365" aria-pressed="true">1 year</button><button data-range="1095">3 years</button><button data-range="all">All</button><button data-range="custom">Pick dates</button></span>
+      </div>
+    </div>
+    <div class="controls custom-range" id="custom-range" hidden>
+      <label>Start <input type="date" id="range-from"></label>
+      <label>End <input type="date" id="range-to"></label>
+    </div>
+    <div class="chart-box tall"><canvas id="combined-chart" aria-label="Combined water temperature chart for the {html.escape(grp)}"></canvas></div>
+    <p class="hint" id="combined-hint"></p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Recorders</h2></div>
+    <div class="table-wrap"><table id="site-table"></table></div>
+  </section>
+</main>
+""" + FOOT_TEMP + f"""<script src="{CHART_JS}"></script>
+<script src="../assets/combined.js"></script>
 </body></html>
 """
 
@@ -269,6 +320,9 @@ def main():
     (site / "temperature").mkdir(exist_ok=True)
     for t in cfg.get("temperature_sites", []):
         (site / "temperature" / f"{t['slug']}.html").write_text(bust_cache(temp_page(cfg, t), site))
+    for grp in COMBINED:
+        if combined_sites(cfg, grp):
+            (site / "temperature" / f"combined-{COMBINED[grp]}.html").write_text(bust_cache(combined_page(cfg, grp), site))
     for g in cfg["gauges"]:
         (site / "gauges" / f"{g['slug']}.html").write_text(bust_cache(gauge_page(cfg, g), site))
     print(f"wrote index, map + {len(cfg['gauges'])} gauge pages")

@@ -169,3 +169,8 @@ main.wide { max-width: 1400px; }
 @media (max-width: 700px) { .gauge-menu nav.wide-menu { width: auto; } }
 .combo-marker, .dot.combo { background: linear-gradient(90deg, var(--series-2) 50%, #00b894 50%); border-radius: 50%; }
 .combo-marker { border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.45); box-sizing: border-box; }
+.chart-box.tall { height: 440px; }
+.combined-link { font-size: .78rem; font-weight: 500; text-transform: none; letter-spacing: 0; margin-left: 8px; }
+.nav-group span .combined-link { display: inline; padding: 0; font-size: .72rem; }
+#site-table i.sw { display: inline-block; width: 22px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 6px; }
+#site-table i.sw.dash { border-top-style: dashed; }

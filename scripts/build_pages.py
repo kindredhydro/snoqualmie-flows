@@ -171,6 +171,13 @@ def temp_page(cfg, t):
     <p class="hint">Values from the temperature workbook, replaced by King County daily data where a full month is available. <a id="csv-link" download>Download daily values (CSV)</a></p>
     <div class="table-wrap"><table id="monthly-table"></table></div>
   </details>
+
+  <details class="panel" id="daily-table-panel">
+    <summary><h2>Daily mean temperature table (°F)</h2></summary>
+    <div class="panel-head"><p class="hint">Daily mean water temperature for one year, by day of month. Provisional values are shown in grey italics. <a id="csv-link-2" download>Download all daily values (CSV)</a></p>
+      <div class="controls"><label>Year <select id="daily-year"></select></label></div></div>
+    <div class="table-wrap"><table id="daily-table" class="daily-table"></table></div>
+  </details>
 </main>
 """ + FOOT_TEMP + f"""<script src="{CHART_JS}"></script>
 <script src="../assets/temp.js"></script>

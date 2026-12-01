@@ -242,6 +242,36 @@
     }
     document.getElementById("monthly-table").innerHTML = t + "</tbody>";
 
+    // ---- daily table: one year, day of month by month
+    document.getElementById("csv-link-2").href = `../data/temp/daily/${slug}.csv`;
+    const dayMap = new Map(daily.map((r) => [r[0], r]));
+    const dYears = [...new Set(daily.map((r) => +r[0].slice(0, 4)))].sort((a, b) => b - a);
+    const dSel = document.getElementById("daily-year");
+    dSel.innerHTML = dYears.map((y) => `<option>${y}</option>`).join("");
+    function drawDailyTable() {
+      const y = +dSel.value;
+      if (!y) { document.getElementById("daily-table").innerHTML = "<tbody><tr><td>No daily values on file.</td></tr></tbody>"; return; }
+      let h = `<thead><tr><th>Day</th>${MON.map((m) => `<th>${m}</th>`).join("")}</tr></thead><tbody>`;
+      const cols = MON.map(() => []);
+      for (let d = 1; d <= 31; d++) {
+        h += `<tr><td>${d}</td>`;
+        for (let m = 0; m < 12; m++) {
+          const k = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+          const r = dayMap.get(k);
+          if (r) cols[m].push(r[1]);
+          const ft = flagText(r && r[2]);
+          h += r ? `<td${(r[2] || "").includes("P") ? ' class="prov"' : ""}${ft ? ` title="${esc(ft)}"` : ""}>${fmt(r[1])}</td>` : "<td></td>";
+        }
+        h += "</tr>";
+      }
+      const sum = (lab, f) => `<tr class="sum"><td>${lab}</td>${cols.map((c) => `<td>${c.length ? fmt(f(c)) : ""}</td>`).join("")}</tr>`;
+      h += sum("Mean", mean) + sum("Max", (c) => Math.max(...c)) + sum("Min", (c) => Math.min(...c));
+      h += `<tr class="sum"><td>Days</td>${cols.map((c) => `<td>${c.length || ""}</td>`).join("")}</tr>`;
+      document.getElementById("daily-table").innerHTML = h + "</tbody>";
+    }
+    dSel.addEventListener("change", drawDailyTable);
+    drawDailyTable();
+
     fetch("../data/temp/index.json", { cache: "no-cache" }).then((r) => r.json()).then((i) => {
       document.getElementById("generated").textContent = ` Data refreshed ${new Date(i.generated).toLocaleString()}.`;
     }).catch(() => {});

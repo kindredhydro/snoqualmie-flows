@@ -153,3 +153,7 @@ main.wide { max-width: 1400px; }
 .map-legend { flex-direction: column; gap: 4px; }
 .key-row { display: flex; gap: 14px; padding-left: 24px; color: var(--text-secondary); font-size: .8rem; }
 .toggle-row { flex-wrap: nowrap; }
+
+.daily-table td, .daily-table th { text-align: right; padding: 2px 8px; font-variant-numeric: tabular-nums; }
+.daily-table tr.sum td { font-weight: 600; border-top: 1px solid var(--border); }
+.daily-table tr.sum:first-of-type td { border-top-width: 2px; }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SF_02 South Fork at 436th Ave water temperature | Snoqualmie River Basin</title>
-<link rel="stylesheet" href="../assets/style.css?v=7ab64c3b">
+<link rel="stylesheet" href="../assets/style.css?v=ef607e1e">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M1 10c2-2 4 2 7 0s5-2 7 0v5H1z' fill='%23257de0'/></svg>">
 </head>
 <body>
@@ -57,6 +57,13 @@
     <p class="hint">Values from the temperature workbook, replaced by King County daily data where a full month is available. <a id="csv-link" download>Download daily values (CSV)</a></p>
     <div class="table-wrap"><table id="monthly-table"></table></div>
   </details>
+
+  <details class="panel" id="daily-table-panel">
+    <summary><h2>Daily mean temperature table (°F)</h2></summary>
+    <div class="panel-head"><p class="hint">Daily mean water temperature for one year, by day of month. Provisional values are shown in grey italics. <a id="csv-link-2" download>Download all daily values (CSV)</a></p>
+      <div class="controls"><label>Year <select id="daily-year"></select></label></div></div>
+    <div class="table-wrap"><table id="daily-table" class="daily-table"></table></div>
+  </details>
 </main>
 <footer class="site-footer">
   Daily mean water temperature from the
@@ -65,5 +72,5 @@
   <span id="generated"></span>
 </footer>
 <script src="../assets/chart.umd.js?v=38a8885b"></script>
-<script src="../assets/temp.js?v=64a2f0f6"></script>
+<script src="../assets/temp.js?v=64873a2e"></script>
 </body></html>

@@ -955,6 +955,62 @@
       "note": "King County downloads this temperature recorder in the field a few times a year, so recent days appear in batches.",
       "intermittent": true,
       "added": "2026-12"
+    },
+    {
+      "slug": "amslk-temp",
+      "code": "AMSLK",
+      "kc_gid": "1870",
+      "name": "Ames Lake",
+      "short": "AMSLK Ames Lake",
+      "group": "Lakes",
+      "owner": "King County",
+      "site_id": "AMSLK",
+      "lat": 47.63893,
+      "lon": -121.95917,
+      "added": "2026-12",
+      "lake": true
+    },
+    {
+      "slug": "joylk-temp",
+      "code": "JOYLK",
+      "kc_gid": "1895",
+      "name": "Lake Joy",
+      "short": "JOYLK Lake Joy",
+      "group": "Lakes",
+      "owner": "King County",
+      "site_id": "JOYLK",
+      "lat": 47.69905,
+      "lon": -121.87196,
+      "added": "2026-12",
+      "lake": true
+    },
+    {
+      "slug": "mrclk-temp",
+      "code": "MRCLK",
+      "kc_gid": "1896",
+      "name": "Lake Marcel",
+      "short": "MRCLK Lake Marcel",
+      "group": "Lakes",
+      "owner": "King County",
+      "site_id": "MRCLK",
+      "lat": 47.69756,
+      "lon": -121.91663,
+      "added": "2026-12",
+      "lake": true
+    },
+    {
+      "slug": "mrglk-temp",
+      "code": "MRGLK",
+      "kc_gid": "1873",
+      "name": "Lake Margaret",
+      "short": "MRGLK Lake Margaret",
+      "group": "Lakes",
+      "owner": "King County",
+      "site_id": "MRGLK",
+      "lat": 47.76761,
+      "lon": -121.89951,
+      "added": "2026-12",
+      "lake": true
     }
   ]
 }

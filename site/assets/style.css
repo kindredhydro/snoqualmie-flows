@@ -167,3 +167,5 @@ main.wide { max-width: 1400px; }
 @media (max-width: 900px) { .gauge-menu nav.wide-menu { columns: 2; } }
 @media (max-width: 500px) { .gauge-menu nav.wide-menu { columns: 1; } }
 @media (max-width: 700px) { .gauge-menu nav.wide-menu { width: auto; } }
+.combo-marker, .dot.combo { background: linear-gradient(90deg, var(--series-2) 50%, #00b894 50%); border-radius: 50%; }
+.combo-marker { border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.45); box-sizing: border-box; }

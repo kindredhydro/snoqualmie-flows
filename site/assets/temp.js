@@ -107,7 +107,9 @@
     // ---- tiles
     const daily = D.daily;
     const latest = daily[daily.length - 1];
-    const last7 = daily.slice(-7).map((r) => r[1]);
+    const wk = latest ? new Date(latest[0] + "T12:00:00") : null; if (wk) wk.setDate(wk.getDate() - 6);
+    const wk0 = wk ? wk.toISOString().slice(0, 10) : "";
+    const last7 = daily.filter((r) => r[0] >= wk0).map((r) => r[1]);
     const mtd = daily.filter((r) => r[0].startsWith(ymNow)).map((r) => r[1]);
     const mtdMean = mean(mtd);
     const warmest = medAll.reduce((best, v, i) => v != null && (best < 0 || v > medAll[best]) ? i : best, -1);
@@ -115,7 +117,7 @@
     tiles.push(latest
       ? { label: "Latest daily mean temperature", num: `${fmt(latest[1])} <small>${UNIT}</small>`, sub: `${fmtDate(latest[0])}${flagText(latest[2]) ? " · " + flagText(latest[2]) : ""}` }
       : { label: "Latest monthly mean", num: yearList.length ? `${fmt(monthly[Object.keys(monthly).pop()].v)} <small>${UNIT}</small>` : "–", sub: (() => { const k = Object.keys(monthly).pop(); return k ? `${MONTHS[+k.slice(5) - 1]} ${k.slice(0, 4)}` : ""; })() });
-    if (last7.length) tiles.push({ label: "7-day average", num: `${fmt(mean(last7))} <small>${UNIT}</small>`, sub: `${fmtDate(daily[daily.length - last7.length][0])} to ${fmtDate(latest[0])}` });
+    if (last7.length) tiles.push({ label: "7-day average", num: `${fmt(mean(last7))} <small>${UNIT}</small>`, sub: `${fmtDate(wk0)} to ${fmtDate(latest[0])}${last7.length < 7 ? ` (${last7.length} days)` : ""}` });
     if (mtdMean != null && medAll[curMonth - 1] != null)
       tiles.push({ label: `${MONTHS[curMonth - 1]} so far vs. median`, num: `${sgn(mtdMean - medAll[curMonth - 1])} <small>${UNIT}</small>`, sub: `${fmt(mtdMean)} ${UNIT} vs. median ${fmt(medAll[curMonth - 1])} ${UNIT} (${byMonth[curMonth - 1].length} years)` });
     if (warmest >= 0) tiles.push({ label: "Warmest month (median)", num: `${fmt(medAll[warmest])} <small>${UNIT}</small>`, sub: `${MONTHS[warmest]}, ${byMonth[warmest].length} years` });
@@ -154,8 +156,9 @@
           if (range !== "all" && daily.length) {
             const cut = new Date(latest[0] + "T12:00:00"); cut.setDate(cut.getDate() - (+range));
             const c = cut.toISOString().slice(0, 10); rows = daily.filter((r) => r[0] > c);
-          }
-          rows = fillDays(rows);
+            cut.setDate(cut.getDate() + 1);
+            rows = fillDays(rows, cut.toISOString().slice(0, 10), latest[0]);
+          } else rows = fillDays(rows);
         }
         labels = rows.map((r) => r[0]);
         ds = [

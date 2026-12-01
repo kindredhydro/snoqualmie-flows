@@ -968,7 +968,9 @@
       "lat": 47.63893,
       "lon": -121.95917,
       "added": "2026-12",
-      "lake": true
+      "lake": true,
+      "intermittent": true,
+      "note": "Lake water temperature from King County's lake level and temperature station. Data are uploaded in batches, so recent days can lag by a few months."
     },
     {
       "slug": "joylk-temp",
@@ -982,7 +984,9 @@
       "lat": 47.69905,
       "lon": -121.87196,
       "added": "2026-12",
-      "lake": true
+      "lake": true,
+      "intermittent": true,
+      "note": "Lake water temperature from King County's lake level and temperature station. Data are uploaded in batches, so recent days can lag by a few months."
     },
     {
       "slug": "mrclk-temp",
@@ -996,7 +1000,9 @@
       "lat": 47.69756,
       "lon": -121.91663,
       "added": "2026-12",
-      "lake": true
+      "lake": true,
+      "intermittent": true,
+      "note": "Lake water temperature from King County's lake level and temperature station. Data are uploaded in batches, so recent days can lag by a few months."
     },
     {
       "slug": "mrglk-temp",
@@ -1010,7 +1016,9 @@
       "lat": 47.76761,
       "lon": -121.89951,
       "added": "2026-12",
-      "lake": true
+      "lake": true,
+      "intermittent": true,
+      "note": "Lake water temperature from King County's lake level and temperature station. Data are uploaded in batches, so recent days can lag by a few months."
     }
   ]
 }

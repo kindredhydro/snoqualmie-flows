@@ -8,11 +8,12 @@
   const fmtDate = (d) => new Date(d + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
   const median = (a) => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
   // insert empty days so periods with no data show as gaps on the chart
-  const fillDays = (rows) => {
-    if (rows.length < 2) return rows;
+  const fillDays = (rows, start, end) => {
+    start = start || (rows[0] && rows[0][0]); end = end || (rows.length && rows[rows.length - 1][0]);
+    if (!start || !end) return rows;
     const out = [], have = new Map(rows.map((r) => [r[0], r]));
-    const d = new Date(rows[0][0] + "T12:00:00Z"), end = rows[rows.length - 1][0];
-    for (let k = rows[0][0]; k <= end; d.setUTCDate(d.getUTCDate() + 1), k = d.toISOString().slice(0, 10)) out.push(have.get(k) || [k, null, ""]);
+    const d = new Date(start + "T12:00:00Z");
+    for (let k = start; k <= end; d.setUTCDate(d.getUTCDate() + 1), k = d.toISOString().slice(0, 10)) out.push(have.get(k) || [k, null, ""]);
     return out;
   };
   const mean = (a) => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
@@ -93,7 +94,9 @@
     // ---- tiles
     const daily = D.daily; // [[date, cfs, flag]]
     const latest = daily[daily.length - 1];
-    const last7 = daily.slice(-7).map((r) => r[1]);
+    const wk = latest ? new Date(latest[0] + "T12:00:00") : null; if (wk) wk.setDate(wk.getDate() - 6);
+    const wk0 = wk ? wk.toISOString().slice(0, 10) : "";
+    const last7 = daily.filter((r) => r[0] >= wk0).map((r) => r[1]);
     const mtd = daily.filter((r) => r[0].startsWith(ymNow)).map((r) => r[1]);
     const mtdMean = mean(mtd);
     const firstMonth = Object.keys(monthly)[0];
@@ -101,7 +104,7 @@
     tiles.push(latest
       ? { label: "Latest daily mean flow", num: `${fmt(latest[1])} <small>cfs</small>`, sub: `${fmtDate(latest[0])} · ${flagText(latest[2])}` }
       : { label: "Latest daily mean flow", num: "–", sub: "Daily data arrives with the first scheduled update" });
-    if (last7.length) tiles.push({ label: "7-day average", num: `${fmt(mean(last7))} <small>cfs</small>`, sub: `${fmtDate(daily[daily.length - last7.length][0])} to ${fmtDate(latest[0])}` });
+    if (last7.length) tiles.push({ label: "7-day average", num: `${fmt(mean(last7))} <small>cfs</small>`, sub: `${fmtDate(wk0)} to ${fmtDate(latest[0])}${last7.length < 7 ? ` (${last7.length} days)` : ""}` });
     if (mtdMean != null && medAll[curMonth - 1]) tiles.push({ label: `${MONTHS[curMonth - 1]} so far vs. median`, num: `${Math.round(mtdMean / medAll[curMonth - 1] * 100)}<small>%</small>`, sub: `${fmt(mtdMean)} cfs vs. median ${fmt(medAll[curMonth - 1])} cfs (${byMonth[curMonth - 1].length} years)` });
     else if (medAll[curMonth - 1]) tiles.push({ label: `Median ${MONTHS[curMonth - 1]} flow`, num: `${fmt(medAll[curMonth - 1])} <small>cfs</small>`, sub: `${byMonth[curMonth - 1].length} years of record` });
     if (annualMeans.length) tiles.push({ label: "Median annual mean flow", num: `${fmt(median(annualMeans))} <small>cfs</small>`, sub: `${completeYears.length} complete years` });
@@ -124,8 +127,9 @@
       if (range !== "all" && daily.length) {
         const cut = new Date(latest[0] + "T12:00:00"); cut.setDate(cut.getDate() - (+range));
         const c = cut.toISOString().slice(0, 10); rows = daily.filter((r) => r[0] > c);
-      }
-      rows = fillDays(rows);
+        cut.setDate(cut.getDate() + 1);
+        rows = fillDays(rows, cut.toISOString().slice(0, 10), latest[0]);
+      } else rows = fillDays(rows);
       const labels = rows.map((r) => r[0]);
       const log = document.getElementById("logscale").checked;
       const ds = [{

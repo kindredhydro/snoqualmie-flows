@@ -149,7 +149,7 @@
         labels = rows.map((r) => r[0]);
         ds = [
           { label: "Daily mean temperature", data: rows.map((r) => r[1]), borderColor: css("--series-1"), backgroundColor: css("--series-1"), borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, order: 0 },
-          { label: "Median monthly temperature (all years)", data: rows.map((r) => medAll[+r[0].slice(5, 7) - 1]), borderColor: css("--ref-1"), borderWidth: 1.5, pointRadius: 0, stepped: "before", order: 1 },
+          { label: "Median monthly temperature (all years)", data: rows.map((r) => medAll[+r[0].slice(5, 7) - 1]), borderColor: "#d7261e", backgroundColor: "#d7261e", borderWidth: 1.5, pointRadius: 0, stepped: "before", order: 1 },
         ];
         opts.scales.x.ticks.callback = function (v) { const d = this.getLabelForValue(v); return d ? new Date(d + "T12:00:00").toLocaleDateString(undefined, { month: "short", year: rows.length > 200 ? "2-digit" : undefined, day: rows.length <= 200 ? "numeric" : undefined }) : ""; };
         opts.plugins.tooltip.callbacks.title = (items) => fmtDate(items[0].label);
@@ -179,7 +179,7 @@
         labels = filled.map((r) => r[0]);
         ds = [
           { label: "Monthly mean temperature", data: filled.map((r) => r[1]), borderColor: css("--series-1"), backgroundColor: css("--series-1"), borderWidth: 2, pointRadius: 2, pointHoverRadius: 5, spanGaps: false, order: 0 },
-          { label: "Median for the month (all years)", data: filled.map((r) => medAll[+r[0].slice(5) - 1]), borderColor: css("--ref-1"), borderWidth: 1.5, borderDash: [6, 4], pointRadius: 0, order: 1 },
+          { label: "Median for the month (all years)", data: filled.map((r) => medAll[+r[0].slice(5) - 1]), borderColor: "#d7261e", backgroundColor: "#d7261e", borderWidth: 1.5, borderDash: [6, 4], pointRadius: 0, order: 1 },
         ];
         opts.scales.x.ticks.callback = function (v) { const k = this.getLabelForValue(v); return k ? `${MON[+k.slice(5) - 1]} ${k.slice(2, 4)}` : ""; };
         opts.plugins.tooltip.callbacks.title = (items) => { const k = items[0].label; return `${MONTHS[+k.slice(5) - 1]} ${k.slice(0, 4)}${D.current_month_partial && k === D.current_month_partial.month ? " (month to date)" : ""}`; };

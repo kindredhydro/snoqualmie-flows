@@ -36,13 +36,24 @@
     },
   };
 
+  // legend sample: a short line drawn with the dataset's colour and dash pattern
+  function swatch(d) {
+    const r = window.devicePixelRatio || 1, w = 36, h = 10, c = document.createElement("canvas");
+    c.width = w * r; c.height = h * r; c.style.width = w + "px"; c.style.height = h + "px";
+    const x = c.getContext("2d"); x.scale(r, r);
+    x.strokeStyle = d.borderColor; x.lineWidth = Math.max(2, d.borderWidth || 2);
+    x.setLineDash(d.borderDash ? [5, 4] : []);
+    x.beginPath(); x.moveTo(1, h / 2); x.lineTo(w - 1, h / 2); x.stroke();
+    return c;
+  }
   function baseOptions(yTitle) {
     const text = css("--text-secondary"), grid = css("--grid");
     return {
       responsive: true, maintainAspectRatio: false, animation: false,
       interaction: { mode: "index", intersect: false },
       plugins: {
-        legend: { position: "top", align: "start", labels: { color: css("--text-primary"), boxWidth: 14, boxHeight: 2 } },
+        legend: { position: "top", align: "start", labels: { color: css("--text-primary"), usePointStyle: true, pointStyleWidth: 40, padding: 14, generateLabels: (chart) =>
+          Chart.defaults.plugins.legend.labels.generateLabels(chart).map((it) => ({ ...it, pointStyle: swatch(chart.data.datasets[it.datasetIndex]) })) } },
         tooltip: { backgroundColor: css("--surface-1"), titleColor: css("--text-primary"), bodyColor: css("--text-primary"),
           borderColor: css("--border"), borderWidth: 1, padding: 8,
           callbacks: { label: (c) => c.parsed.y == null ? null : ` ${c.dataset.label}: ${fmt(c.parsed.y)} ${UNIT}` } },

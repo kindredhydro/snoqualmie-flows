@@ -155,7 +155,7 @@ def temp_page(cfg, t):
 
   <section class="panel">
     <div class="panel-head"><h2>Seasonal pattern: monthly mean temperature</h2>
-      <div class="controls"><label>Compare year <select id="year-pick"></select></label></div></div>
+      <div class="controls"><label>Year <select id="year-pick"></select></label></div></div>
     <div class="chart-box"><canvas id="monthly-chart" aria-label="Monthly mean temperature by month chart"></canvas></div>
   </section>
 

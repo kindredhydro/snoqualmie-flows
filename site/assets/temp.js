@@ -209,7 +209,7 @@
     pick.innerHTML = yearList.map((y) => `<option>${y}</option>`).join("");
     let seasonal;
     function drawSeasonal() {
-      const y = +pick.value, prev = y - 1;
+      const y = +pick.value;
       const yearVals = (yr) => {
         const v = (years[yr] || Array(12).fill(null)).slice();
         if (yr === curYear && D.current_month_partial) v[curMonth - 1] = D.current_month_partial.v;
@@ -217,9 +217,8 @@
       };
       const ds = [
         { label: `${y}`, data: yearVals(y), borderColor: css("--series-1"), backgroundColor: css("--series-1"), borderWidth: 2, pointRadius: 3, pointHoverRadius: 5 },
-        { label: `${prev}`, data: yearVals(prev), borderColor: css("--series-2"), backgroundColor: css("--series-2"), borderWidth: 2, pointRadius: 3, pointHoverRadius: 5 },
-        { label: "Median before 2015", data: medPre, borderColor: css("--ref-1"), borderDash: [6, 4], borderWidth: 1.5, pointRadius: 0 },
-        { label: "Median 2015 on", data: medPost, borderColor: css("--ref-1"), borderWidth: 1.5, pointRadius: 0 },
+        { label: "Median before 2015", data: medPre, borderColor: css("--ref-1"), backgroundColor: css("--ref-1"), borderDash: [6, 4], borderWidth: 1.5, pointRadius: 0 },
+        { label: "Median since 2015", data: medPost, borderColor: css("--text-primary"), backgroundColor: css("--text-primary"), borderWidth: 2, pointRadius: 0 },
       ].filter((d) => d.data.some((v) => v != null));
       const opts = baseOptions(`Monthly mean temperature (${UNIT})`);
       if (seasonal) seasonal.destroy();

@@ -48,7 +48,7 @@ def nav(cfg, prefix, current=None):
   <a class="brand" href="{prefix}index.html">{html.escape(cfg["basin"])} River Flows and Temperatures</a>
   <div class="header-links"><a href="{prefix}index.html">Map</a><a href="{prefix}streamflow.html">Streamflow Summary</a><a href="{prefix}temperature.html">Water Temperature Summary</a>
   <details class="gauge-menu" name="navmenu"><summary>All Flow Gauges</summary><nav>{''.join(items)}</nav></details>
-  <details class="gauge-menu" name="navmenu"><summary>All Temperature Gauges</summary><nav>{''.join(titems)}</nav></details></div>
+  <details class="gauge-menu" name="navmenu"><summary>All Temperature Gauges</summary><nav class="wide-menu">{''.join(titems)}</nav></details></div>
 </header>
 """
 

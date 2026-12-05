@@ -1,416 +1,416 @@
 {
  "05a-temp": {
   "error": null,
-  "last_date": "2026-12-03",
+  "last_date": "2026-12-04",
   "rows_fetched": 201,
-  "updated": "2026-12-04T07:35-08:00"
+  "updated": "2026-12-05T07:12-08:00"
  },
  "21a-temp": {
   "error": null,
-  "last_date": "2026-12-03",
+  "last_date": "2026-12-04",
   "rows_fetched": 201,
-  "updated": "2026-12-04T07:35-08:00"
+  "updated": "2026-12-05T07:12-08:00"
  },
  "22a-temp": {
   "error": null,
-  "last_date": "2026-12-03",
+  "last_date": "2026-12-04",
   "rows_fetched": 201,
-  "updated": "2026-12-04T07:35-08:00"
+  "updated": "2026-12-05T07:12-08:00"
  },
  "48an-temp": {
   "error": null,
   "last_date": "2025-07-27",
   "rows_fetched": 0,
-  "updated": "2026-12-04T07:35-08:00"
+  "updated": "2026-12-05T07:12-08:00"
  },
  "55a-temp": {
   "error": null,
-  "last_date": "2026-12-03",
-  "rows_fetched": 81,
-  "updated": "2026-12-04T07:35-08:00"
+  "last_date": "2026-12-04",
+  "rows_fetched": 82,
+  "updated": "2026-12-05T07:12-08:00"
  },
  "55b-temp": {
   "error": null,
   "last_date": "2015-06-08",
   "rows_fetched": 0,
-  "updated": "2026-12-04T07:35-08:00"
+  "updated": "2026-12-05T07:12-08:00"
  },
  "55c-temp": {
   "error": null,
   "last_date": "2025-07-10",
   "rows_fetched": 0,
-  "updated": "2026-12-04T07:35-08:00"
+  "updated": "2026-12-05T07:12-08:00"
  },
  "amslk-temp": {
   "error": null,
   "last_date": "2026-08-21",
   "rows_fetched": 5,
-  "updated": "2026-12-04T07:35-08:00"
+  "updated": "2026-12-05T07:12-08:00"
  },
  "ca-01-temp": {
   "error": null,
   "last_date": "2026-10-20",
-  "rows_fetched": 157,
-  "updated": "2026-12-04T07:35-08:00"
+  "rows_fetched": 156,
+  "updated": "2026-12-05T07:12-08:00"
  },
  "ch-01-temp": {
   "error": null,
   "last_date": "2026-07-08",
-  "rows_fetched": 53,
-  "updated": "2026-12-04T07:35-08:00"
+  "rows_fetched": 52,
+  "updated": "2026-12-05T07:12-08:00"
  },
  "cherry-creek": {
   "error": null,
-  "last_date": "2026-12-03",
+  "last_date": "2026-12-04",
   "rows_fetched": 61,
-  "updated": "2026-12-04T07:34-08:00"
+  "updated": "2026-12-05T07:11-08:00"
  },
  "clough-creek": {
   "error": null,
-  "last_date": "2026-12-03",
+  "last_date": "2026-12-04",
   "rows_fetched": 61,
-  "updated": "2026-12-04T07:34-08:00"
+  "updated": "2026-12-05T07:11-08:00"
  },
  "dp-01-temp": {
   "error": null,
   "last_date": "2026-10-21",
-  "rows_fetched": 158,
-  "updated": "2026-12-04T07:35-08:00"
+  "rows_fetched": 157,
+  "updated": "2026-12-05T07:12-08:00"
  },
  "gardiner-creek": {
   "error": null,
   "last_date": "2025-12-08",
   "rows_fetched": 0,
-  "updated": "2026-12-04T07:34-08:00"
+  "updated": "2026-12-05T07:11-08:00"
  },
  "griffin-creek": {
   "error": null,
-  "last_date": "2026-12-03",
+  "last_date": "2026-12-04",
   "rows_fetched": 61,
-  "updated": "2026-12-04T07:34-08:00"
+  "updated": "2026-12-05T07:11-08:00"
  },
  "harris-creek": {
   "error": null,
-  "last_date": "2026-12-03",
+  "last_date": "2026-12-04",
   "rows_fetched": 61,
-  "updated": "2026-12-04T07:34-08:00"
+  "updated": "2026-12-05T07:11-08:00"
  },
  "ic-01-temp": {
   "error": null,
   "last_date": "2026-10-21",
-  "rows_fetched": 158,
-  "updated": "2026-12-04T07:35-08:00"
+  "rows_fetched": 157,
+  "updated": "2026-12-05T07:12-08:00"
  },
  "joylk-temp": {
   "error": null,
   "last_date": "2026-08-21",
   "rows_fetched": 5,
-  "updated": "2026-12-04T07:35-08:00"
+  "updated": "2026-12-05T07:12-08:00"
  },
  "lc-01-temp": {
   "error": null,
   "last_date": "2026-10-21",
-  "rows_fetched": 158,
-  "updated": "2026-12-04T07:35-08:00"
+  "rows_fetched": 157,
+  "updated": "2026-12-05T07:12-08:00"
  },
  "mf-01-temp": {
   "error": null,
   "last_date": "2026-10-08",
   "rows_fetched": 42,
-  "updated": "2026-12-04T07:34-08:00"
+  "updated": "2026-12-05T07:11-08:00"
  },
  "mf-02-temp": {
   "error": null,
   "last_date": "2026-10-08",
   "rows_fetched": 107,
-  "updated": "2026-12-04T07:34-08:00"
+  "updated": "2026-12-05T07:11-08:00"
  },
  "mf-03-temp": {
   "error": null,
   "last_date": "2026-10-08",
-  "rows_fetched": 145,
-  "updated": "2026-12-04T07:34-08:00"
+  "rows_fetched": 144,
+  "updated": "2026-12-05T07:11-08:00"
  },
  "mf-04-temp": {
   "error": null,
   "last_date": "2026-10-08",
-  "rows_fetched": 145,
-  "updated": "2026-12-04T07:34-08:00"
+  "rows_fetched": 144,
+  "updated": "2026-12-05T07:11-08:00"
  },
  "mf-05-temp": {
   "error": null,
   "last_date": "2026-10-08",
-  "rows_fetched": 145,
-  "updated": "2026-12-04T07:34-08:00"
+  "rows_fetched": 144,
+  "updated": "2026-12-05T07:11-08:00"
  },
  "mf-06-temp": {
   "error": null,
   "last_date": "2026-10-08",
-  "rows_fetched": 145,
-  "updated": "2026-12-04T07:34-08:00"
+  "rows_fetched": 144,
+  "updated": "2026-12-05T07:11-08:00"
  },
  "mf-07-temp": {
   "error": null,
   "last_date": "2026-10-08",
   "rows_fetched": 99,
-  "updated": "2026-12-04T07:34-08:00"
+  "updated": "2026-12-05T07:11-08:00"
  },
  "mf-08-temp": {
   "error": null,
   "last_date": "2026-07-02",
-  "rows_fetched": 47,
-  "updated": "2026-12-04T07:34-08:00"
+  "rows_fetched": 46,
+  "updated": "2026-12-05T07:11-08:00"
  },
  "middle-fork-snoqualmie": {
   "error": null,
-  "last_date": "2026-12-03",
+  "last_date": "2026-12-04",
   "rows_fetched": 61,
-  "updated": "2026-12-04T07:34-08:00"
+  "updated": "2026-12-05T07:11-08:00"
  },
  "mrclk-temp": {
   "error": null,
   "last_date": "2025-07-23",
   "rows_fetched": 0,
-  "updated": "2026-12-04T07:35-08:00"
+  "updated": "2026-12-05T07:12-08:00"
  },
  "mrglk-temp": {
   "error": null,
   "last_date": "2026-08-21",
   "rows_fetched": 5,
-  "updated": "2026-12-04T07:35-08:00"
+  "updated": "2026-12-05T07:12-08:00"
  },
  "ms-01-temp": {
   "error": null,
   "last_date": "2026-09-22",
-  "rows_fetched": 129,
-  "updated": "2026-12-04T07:35-08:00"
+  "rows_fetched": 128,
+  "updated": "2026-12-05T07:12-08:00"
  },
  "ms-02-temp": {
   "error": null,
   "last_date": "2026-07-09",
-  "rows_fetched": 54,
-  "updated": "2026-12-04T07:35-08:00"
+  "rows_fetched": 53,
+  "updated": "2026-12-05T07:12-08:00"
  },
  "ms-03-temp": {
   "error": null,
   "last_date": "2026-09-23",
-  "rows_fetched": 130,
-  "updated": "2026-12-04T07:35-08:00"
+  "rows_fetched": 129,
+  "updated": "2026-12-05T07:12-08:00"
  },
  "ms-04-temp": {
   "error": null,
   "last_date": "2026-09-23",
-  "rows_fetched": 130,
-  "updated": "2026-12-04T07:35-08:00"
+  "rows_fetched": 129,
+  "updated": "2026-12-05T07:11-08:00"
  },
  "ms-04a-temp": {
   "error": null,
   "last_date": "2025-09-29",
   "rows_fetched": 0,
-  "updated": "2026-12-04T07:35-08:00"
+  "updated": "2026-12-05T07:11-08:00"
  },
  "ms-05-temp": {
   "error": null,
   "last_date": "2026-09-24",
-  "rows_fetched": 131,
-  "updated": "2026-12-04T07:35-08:00"
+  "rows_fetched": 130,
+  "updated": "2026-12-05T07:11-08:00"
  },
  "ms-06-temp": {
   "error": null,
   "last_date": "2026-09-24",
-  "rows_fetched": 131,
-  "updated": "2026-12-04T07:35-08:00"
+  "rows_fetched": 130,
+  "updated": "2026-12-05T07:11-08:00"
  },
  "ms-07-temp": {
   "error": null,
   "last_date": "2026-09-24",
   "rows_fetched": 72,
-  "updated": "2026-12-04T07:35-08:00"
+  "updated": "2026-12-05T07:11-08:00"
  },
  "ms-07a-temp": {
   "error": null,
   "last_date": "2025-09-29",
   "rows_fetched": 0,
-  "updated": "2026-12-04T07:35-08:00"
+  "updated": "2026-12-05T07:11-08:00"
  },
  "ms-08-temp": {
   "error": null,
   "last_date": "2026-09-30",
-  "rows_fetched": 137,
-  "updated": "2026-12-04T07:35-08:00"
+  "rows_fetched": 136,
+  "updated": "2026-12-05T07:11-08:00"
  },
  "nf-01-temp": {
   "error": null,
   "last_date": "2026-06-24",
-  "rows_fetched": 39,
-  "updated": "2026-12-04T07:34-08:00"
+  "rows_fetched": 38,
+  "updated": "2026-12-05T07:11-08:00"
  },
  "nf-02-temp": {
   "error": null,
   "last_date": "2026-10-01",
-  "rows_fetched": 93,
-  "updated": "2026-12-04T07:34-08:00"
+  "rows_fetched": 92,
+  "updated": "2026-12-05T07:11-08:00"
  },
  "nfk-01-temp": {
   "error": null,
   "last_date": "2022-08-18",
   "rows_fetched": 0,
-  "updated": "2026-12-04T07:34-08:00"
+  "updated": "2026-12-05T07:11-08:00"
  },
  "north-fork-snoqualmie": {
   "error": null,
-  "last_date": "2026-12-03",
+  "last_date": "2026-12-04",
   "rows_fetched": 61,
-  "updated": "2026-12-04T07:34-08:00"
+  "updated": "2026-12-05T07:11-08:00"
  },
  "north-fork-tolt": {
   "error": null,
-  "last_date": "2026-12-03",
+  "last_date": "2026-12-04",
   "rows_fetched": 61,
-  "updated": "2026-12-04T07:34-08:00"
+  "updated": "2026-12-05T07:11-08:00"
  },
  "patterson-creek": {
   "error": null,
   "last_date": "2025-07-09",
   "rows_fetched": 0,
-  "updated": "2026-12-04T07:34-08:00"
+  "updated": "2026-12-05T07:11-08:00"
  },
  "phelps-creek": {
   "error": null,
-  "last_date": "2026-12-03",
+  "last_date": "2026-12-04",
   "rows_fetched": 61,
-  "updated": "2026-12-04T07:34-08:00"
+  "updated": "2026-12-05T07:11-08:00"
  },
  "ra-01-temp": {
   "error": null,
   "last_date": "2026-10-21",
-  "rows_fetched": 158,
-  "updated": "2026-12-04T07:35-08:00"
+  "rows_fetched": 157,
+  "updated": "2026-12-05T07:12-08:00"
  },
  "ra-02-temp": {
   "error": null,
   "last_date": "2026-10-21",
-  "rows_fetched": 158,
-  "updated": "2026-12-04T07:35-08:00"
+  "rows_fetched": 157,
+  "updated": "2026-12-05T07:12-08:00"
  },
  "ra-03-temp": {
   "error": null,
   "last_date": "2026-10-21",
-  "rows_fetched": 158,
-  "updated": "2026-12-04T07:35-08:00"
+  "rows_fetched": 157,
+  "updated": "2026-12-05T07:12-08:00"
  },
  "ra-04-temp": {
   "error": null,
   "last_date": "2026-10-20",
-  "rows_fetched": 157,
-  "updated": "2026-12-04T07:35-08:00"
+  "rows_fetched": 156,
+  "updated": "2026-12-05T07:12-08:00"
  },
  "ra-05-temp": {
   "error": null,
   "last_date": "2026-10-20",
-  "rows_fetched": 157,
-  "updated": "2026-12-04T07:35-08:00"
+  "rows_fetched": 156,
+  "updated": "2026-12-05T07:12-08:00"
  },
  "ra-06-temp": {
   "error": null,
   "last_date": "2026-10-20",
-  "rows_fetched": 157,
-  "updated": "2026-12-04T07:35-08:00"
+  "rows_fetched": 156,
+  "updated": "2026-12-05T07:12-08:00"
  },
  "raging-river": {
   "error": null,
-  "last_date": "2026-12-03",
+  "last_date": "2026-12-04",
   "rows_fetched": 61,
-  "updated": "2026-12-04T07:34-08:00"
+  "updated": "2026-12-05T07:11-08:00"
  },
  "ribary-creek": {
   "error": null,
   "last_date": "2025-12-08",
   "rows_fetched": 0,
-  "updated": "2026-12-04T07:34-08:00"
+  "updated": "2026-12-05T07:11-08:00"
  },
  "sf-01-temp": {
   "error": null,
   "last_date": "2026-10-08",
-  "rows_fetched": 145,
-  "updated": "2026-12-04T07:35-08:00"
+  "rows_fetched": 144,
+  "updated": "2026-12-05T07:11-08:00"
  },
  "sf-02-temp": {
   "error": null,
   "last_date": "2026-10-08",
-  "rows_fetched": 145,
-  "updated": "2026-12-04T07:35-08:00"
+  "rows_fetched": 144,
+  "updated": "2026-12-05T07:11-08:00"
  },
  "sf-03-temp": {
   "error": null,
   "last_date": "2026-10-01",
-  "rows_fetched": 138,
-  "updated": "2026-12-04T07:35-08:00"
+  "rows_fetched": 137,
+  "updated": "2026-12-05T07:11-08:00"
  },
  "sf-04-temp": {
   "error": null,
   "last_date": "2026-10-01",
   "rows_fetched": 135,
-  "updated": "2026-12-04T07:34-08:00"
+  "updated": "2026-12-05T07:11-08:00"
  },
  "snoqualmie-carnation": {
   "error": null,
-  "last_date": "2026-12-03",
+  "last_date": "2026-12-04",
   "rows_fetched": 61,
-  "updated": "2026-12-04T07:34-08:00"
+  "updated": "2026-12-05T07:11-08:00"
  },
  "snoqualmie-falls": {
   "error": null,
-  "last_date": "2026-12-03",
+  "last_date": "2026-12-04",
   "rows_fetched": 61,
-  "updated": "2026-12-04T07:34-08:00"
+  "updated": "2026-12-05T07:11-08:00"
  },
  "south-fork-snoqualmie": {
   "error": null,
-  "last_date": "2026-12-03",
+  "last_date": "2026-12-04",
   "rows_fetched": 61,
-  "updated": "2026-12-04T07:34-08:00"
+  "updated": "2026-12-05T07:11-08:00"
  },
  "south-fork-tolt": {
   "error": null,
-  "last_date": "2026-12-03",
+  "last_date": "2026-12-04",
   "rows_fetched": 61,
-  "updated": "2026-12-04T07:34-08:00"
+  "updated": "2026-12-05T07:11-08:00"
  },
  "south-fork-tolt-inflow": {
   "error": null,
-  "last_date": "2026-12-03",
+  "last_date": "2026-12-04",
   "rows_fetched": 61,
-  "updated": "2026-12-04T07:34-08:00"
+  "updated": "2026-12-05T07:11-08:00"
  },
  "tk-01-temp": {
   "error": null,
   "last_date": "2026-09-30",
-  "rows_fetched": 137,
-  "updated": "2026-12-04T07:35-08:00"
+  "rows_fetched": 136,
+  "updated": "2026-12-05T07:12-08:00"
  },
  "to-01-temp": {
   "error": null,
   "last_date": "2026-09-24",
-  "rows_fetched": 131,
-  "updated": "2026-12-04T07:35-08:00"
+  "rows_fetched": 130,
+  "updated": "2026-12-05T07:12-08:00"
  },
  "tolt-river": {
   "error": null,
-  "last_date": "2026-12-03",
+  "last_date": "2026-12-04",
   "rows_fetched": 61,
-  "updated": "2026-12-04T07:34-08:00"
+  "updated": "2026-12-05T07:11-08:00"
  },
  "tu-01-temp": {
   "error": null,
   "last_date": "2026-08-20",
-  "rows_fetched": 96,
-  "updated": "2026-12-04T07:35-08:00"
+  "rows_fetched": 95,
+  "updated": "2026-12-05T07:12-08:00"
  },
  "tu-02-temp": {
   "error": null,
   "last_date": "2026-07-15",
   "rows_fetched": 8,
-  "updated": "2026-12-04T07:35-08:00"
+  "updated": "2026-12-05T07:12-08:00"
  }
 }
